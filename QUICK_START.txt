@@ -1,0 +1,109 @@
+========================================
+  STORAGE MANAGER - QUICK START GUIDE
+========================================
+
+STEP 1: Install Python (if not already installed)
+-------------------------------------------------
+1. Go to: https://www.python.org/downloads/
+2. Download Python 3.8 or newer
+3. During installation: CHECK "Add Python to PATH"
+4. Click "Install Now"
+
+STEP 2: Install Ollama (for AI features)
+-----------------------------------------
+1. Go to: https://ollama.ai/
+2. Download and install Ollama
+3. Open a terminal and run:
+   
+   ollama pull translategemma
+   
+   (Or any other model you prefer)
+
+STEP 3: Run Storage Manager
+----------------------------
+1. Double-click: START_STORAGE.bat
+2. Your browser will open automatically
+3. That's it!
+
+========================================
+  FIRST TIME SETUP
+========================================
+
+In the app (left sidebar):
+1. Select AI Provider: Ollama
+2. Endpoint URL: http://localhost:11434
+3. Click the refresh button (🔄) next to "Model Selectat"
+4. Choose your model (e.g., translategemma)
+5. Click "Save Configuration"
+
+For embedding (optional):
+1. In terminal: ollama pull bge-m3
+2. In app: Click refresh next to "Embedding Model"
+3. Select bge-m3
+4. Click "Save Configuration"
+
+========================================
+  HOW TO USE
+========================================
+
+ADD ITEMS:
+- Click "AI Assistant" tab
+- Type: "I have screwdriver on shelf blue"
+- AI will show extracted details
+- Reply "yes" to add
+
+DELETE ITEMS:
+- Click trash icon on any item
+- OR say in chat: "remove screwdriver"
+
+WIPE ALL:
+- Click "Wipe Inventory" 3 times
+- Type "WIPE" in the popup
+
+THEME:
+- Click sun/moon icon (top-left) to toggle
+
+IMPORT/EXPORT:
+- Use buttons in left sidebar
+- Works with standard JSON format
+
+========================================
+  TROUBLESHOOTING
+========================================
+
+"Ollama not running":
+→ Open terminal and run: ollama serve
+
+"Models not loading":
+→ Make sure Ollama is running
+→ Click the refresh button (🔄)
+
+"Python not found":
+→ Install Python from python.org
+→ Make sure to check "Add to PATH"
+
+App won't start:
+→ Check if port 8020 is free
+→ Run run_storage.py directly to see errors
+
+========================================
+  YOUR DATA
+========================================
+
+Saved in: inventory_data.json (in this folder)
+Format: Standard JSON (can edit manually)
+Backup: Copy this folder anywhere!
+
+========================================
+  PORTABLE!
+========================================
+
+Want to move to another PC?
+1. Copy the entire StorageManager folder
+2. Paste on new PC
+3. Double-click START_STORAGE.bat
+4. Done! Your data travels with you.
+
+========================================
+
+Enjoy organizing your space! 📦
