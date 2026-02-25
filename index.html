@@ -1,793 +1,1609 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Storage Manager - Home AI Assistant</title>
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Marked.js for Markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
-        :root {
-            /* Dark Mode (Default) */
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #334155;
-            --user-msg: #312e81;
-            --ai-msg: #1e293b;
-            
-            /* Light Mode (Yellowish-Orange) */
-            --light-bg: #fef9f3;
-            --light-bg-card: #fff8f0;
-            --light-text: #2d2420;
-            --light-text-muted: #6b5d52;
-            --light-border: #f5e6d3;
-            --light-user-msg: #ffd8a8;
-            --light-ai-msg: #fff;
-            --light-primary: #f59e42;
-            --light-primary-hover: #e88d31;
-        }
-
-        [data-theme="light"] {
-            --bg-dark: var(--light-bg);
-            --bg-card: var(--light-bg-card);
-            --text-main: var(--light-text);
-            --text-muted: var(--light-text-muted);
-            --border: var(--light-border);
-            --user-msg: var(--light-user-msg);
-            --ai-msg: var(--light-ai-msg);
-            --primary: var(--light-primary);
-            --primary-hover: var(--light-primary-hover);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            height: 100vh;
-            display: flex;
-            overflow: hidden;
-        }
-
-        /* Sidebar Settings */
-        aside {
-            width: 320px;
-            background: #111827;
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            padding: 1.5rem;
-            z-index: 10;
-            overflow-y: auto;
-        }
-
-        [data-theme="light"] aside {
-            background: #fff8f0;
-            border-right-color: #f5e6d3;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 2rem;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        [data-theme="light"] .logo-icon {
-            background: #f59e42;
-        }
-
-        [data-theme="light"] .logo-icon svg {
-            stroke: #2d2420;
-        }
-
-        .logo-text h1 {
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-
-        .section-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            margin: 1.5rem 0 1rem 0;
-            font-weight: 700;
-        }
-
-        .settings-group {
-            margin-bottom: 1rem;
-        }
-
-        .settings-group label {
-            display: block;
-            font-size: 0.85rem;
-            margin-bottom: 0.4rem;
-            color: var(--text-muted);
-        }
-
-        input, select, textarea {
-            width: 100%;
-            background: #1e293b;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.75rem;
-            color: white;
-            font-size: 0.9rem;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        input:focus, select:focus {
-            border-color: var(--primary);
-        }
-
-        [data-theme="light"] input,
-        [data-theme="light"] select,
-        [data-theme="light"] textarea {
-            background: #fff;
-            border-color: #f5e6d3;
-            color: #2d2420;
-        }
-
-        [data-theme="light"] input:focus,
-        [data-theme="light"] select:focus {
-            border-color: #f59e42;
-        }
-
-        .btn {
-            background: var(--primary);
-            border: none;
-            border-radius: 8px;
-            padding: 0.75rem;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 0.5rem;
-        }
-
-        .btn:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: #334155;
-        }
-
-        .btn-secondary:hover {
-            background: #475569;
-        }
-
-        .btn-danger {
-            background: #ef444422;
-            color: #ef4444;
-            border: 1px solid #ef444444;
-        }
-
-        .btn-danger:hover {
-            background: #ef444444;
-        }
-
-        /* Main Content */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        header {
-            padding: 1rem 2rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #111827;
-        }
-
-        [data-theme="light"] header {
-            background: #fff5e6;
-            border-bottom-color: #f5e6d3;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .tab {
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            transition: all 0.2s;
-        }
-
-        .tab.active {
-            background: #334155;
-            color: white;
-        }
-
-        /* Inventory View */
-        #inventory-view {
-            flex: 1;
-            padding: 2rem;
-            overflow-y: auto;
-            display: none;
-        }
-
-        #inventory-view.active {
-            display: block;
-        }
-
-        .add-item-form {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            border: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr auto;
-            gap: 1rem;
-            align-items: end;
-        }
-
-        .item-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-        }
-
-        .item-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-        }
-
-        .item-info h3 {
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .item-info p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .item-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .action-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 0.25rem;
-            border-radius: 4px;
-        }
-
-        .action-btn:hover {
-            color: white;
-            background: #334155;
-        }
-
-        /* Chat View */
-        #chat-view {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            display: none;
-            overflow: hidden;
-        }
-
-        #chat-view.active {
-            display: flex;
-        }
-
-        #chat-container {
-            flex: 1;
-            padding: 2rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            min-height: 0;
-        }
-
-        .message {
-            max-width: 80%;
-            padding: 1rem;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            animation: slideUp 0.3s ease-out;
-        }
-
-        .message.user {
-            align-self: flex-end;
-            background: var(--user-msg);
-            color: #fff;
-            border-bottom-right-radius: 2px;
-        }
-
-        [data-theme="light"] .message.user {
-            color: #2d2420;
-        }
-
-        .message.ai {
-            align-self: flex-start;
-            background: var(--ai-msg);
-            color: #f8fafc;
-            border-bottom-left-radius: 2px;
-            border: 1px solid var(--border);
-        }
-
-        [data-theme="light"] .message.ai {
-            color: #2d2420;
-            background: #fff;
-            border-color: #f5e6d3;
-        }
-
-        .input-area {
-            padding: 1.5rem 2rem;
-            background: #111827;
-            border-top: 1px solid var(--border);
-        }
-
-        [data-theme="light"] .input-area {
-            background: #fff5e6;
-            border-top-color: #f5e6d3;
-        }
-
-        .input-wrapper {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        #user-input {
-            flex: 1;
-            background: #1e293b;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            color: white;
-            resize: none;
-            max-height: 150px;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-        
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .spinning { animation: spin 1s linear infinite; }
-
-        /* Wipe Confirmation Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: #1e293b;
-            border: 2px solid #ef4444;
-            border-radius: 16px;
-            padding: 2rem;
-            max-width: 450px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(239, 68, 68, 0.3);
-            animation: modalPop 0.3s ease-out;
-        }
-
-        [data-theme="light"] .modal-content {
-            background: #fff8f0;
-            border-color: #ef4444;
-        }
-
-        @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.9) translateY(-20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .modal-icon {
-            width: 64px;
-            height: 64px;
-            background: #ef444422;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ef4444;
-            margin-bottom: 1rem;
-        }
-
-        .modal-warning {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .modal-input {
-            background: #0f172a;
-            border: 2px solid #334155;
-            border-radius: 8px;
-            padding: 1rem;
-            font-size: 1.1rem;
-            text-align: center;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
-        }
-
-        .modal-input:focus {
-            border-color: #ef4444;
-            outline: none;
-        }
-
-        [data-theme="light"] .modal-input {
-            background: #fff;
-            border-color: #f5e6d3;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        .modal-actions .btn {
-            flex: 1;
-            max-width: 150px;
-        }
+      :root {
+        /* Dark Mode (Default) */
+        --primary: #6366f1;
+        --primary-hover: #4f46e5;
+        --bg-dark: #0f172a;
+        --bg-card: #1e293b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --user-msg: #312e81;
+        --ai-msg: #1e293b;
+
+        /* Light Mode (Yellowish-Orange) */
+        --light-bg: #fef9f3;
+        --light-bg-card: #fff8f0;
+        --light-text: #2d2420;
+        --light-text-muted: #6b5d52;
+        --light-border: #f5e6d3;
+        --light-user-msg: #ffd8a8;
+        --light-ai-msg: #fff;
+        --light-primary: #f59e42;
+        --light-primary-hover: #e88d31;
+      }
+
+      [data-theme="light"] {
+        --bg-dark: var(--light-bg);
+        --bg-card: var(--light-bg-card);
+        --text-main: var(--light-text);
+        --text-muted: var(--light-text-muted);
+        --border: var(--light-border);
+        --user-msg: var(--light-user-msg);
+        --ai-msg: var(--light-ai-msg);
+        --primary: var(--light-primary);
+        --primary-hover: var(--light-primary-hover);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+
+      /* Sidebar Settings */
+      aside {
+        width: 320px;
+        background: #111827;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem;
+        z-index: 10;
+        overflow-y: auto;
+      }
+
+      [data-theme="light"] aside {
+        background: #fff8f0;
+        border-right-color: #f5e6d3;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 2rem;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      [data-theme="light"] .logo-icon {
+        background: #f59e42;
+      }
+
+      [data-theme="light"] .logo-icon svg {
+        stroke: #2d2420;
+      }
+
+      .logo-text h1 {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .section-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+        margin: 1.5rem 0 1rem 0;
+        font-weight: 700;
+      }
+
+      .settings-group {
+        margin-bottom: 1rem;
+      }
+
+      .settings-group label {
+        display: block;
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+        color: var(--text-muted);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        background: #1e293b;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.75rem;
+        color: white;
+        font-size: 0.9rem;
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+      }
+
+      [data-theme="light"] input,
+      [data-theme="light"] select,
+      [data-theme="light"] textarea {
+        background: #fff;
+        border-color: #f5e6d3;
+        color: #2d2420;
+      }
+
+      [data-theme="light"] input:focus,
+      [data-theme="light"] select:focus {
+        border-color: #f59e42;
+      }
+
+      .btn {
+        background: var(--primary);
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 0.5rem;
+      }
+
+      .btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background: #334155;
+      }
+
+      .btn-secondary:hover {
+        background: #475569;
+      }
+
+      .btn-danger {
+        background: #ef444422;
+        color: #ef4444;
+        border: 1px solid #ef444444;
+      }
+
+      .btn-danger:hover {
+        background: #ef444444;
+      }
+
+      /* Main Content */
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      header {
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #111827;
+      }
+
+      [data-theme="light"] header {
+        background: #fff5e6;
+        border-bottom-color: #f5e6d3;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .tab {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: all 0.2s;
+      }
+
+      .tab.active {
+        background: #334155;
+        color: white;
+      }
+
+      /* Inventory View */
+      #inventory-view {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
+        display: none;
+      }
+
+      #inventory-view.active {
+        display: block;
+      }
+
+      .add-item-form {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        border: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr auto;
+        gap: 1rem;
+        align-items: end;
+      }
+
+      .item-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+      }
+
+      .item-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+      }
+
+      .item-info h3 {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .item-info p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .item-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .action-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 0.25rem;
+        border-radius: 4px;
+      }
+
+      .action-btn:hover {
+        color: white;
+        background: #334155;
+      }
+
+      /* Chat View */
+      #chat-view {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        display: none;
+        overflow: hidden;
+      }
+
+      #chat-view.active {
+        display: flex;
+      }
+
+      #chat-container {
+        flex: 1;
+        padding: 2rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-height: 0;
+      }
+
+      .message {
+        max-width: 80%;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        animation: slideUp 0.3s ease-out;
+      }
+
+      .message.user {
+        align-self: flex-end;
+        background: var(--user-msg);
+        color: #fff;
+        border-bottom-right-radius: 2px;
+      }
+
+      [data-theme="light"] .message.user {
+        color: #2d2420;
+      }
+
+      .message.ai {
+        align-self: flex-start;
+        background: var(--ai-msg);
+        color: #f8fafc;
+        border-bottom-left-radius: 2px;
+        border: 1px solid var(--border);
+      }
+
+      [data-theme="light"] .message.ai {
+        color: #2d2420;
+        background: #fff;
+        border-color: #f5e6d3;
+      }
+
+      .input-area {
+        padding: 1.5rem 2rem;
+        background: #111827;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Mode Toggle Styling */
+      .mode-toggle-container {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        padding: 0 0.5rem;
+        justify-content: center;
+      }
+
+      .mode-btn {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+
+      .mode-btn:hover {
+        border-color: var(--primary);
+        color: var(--text-main);
+      }
+
+      .mode-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+
+      [data-theme="light"] .mode-btn.active {
+        background: var(--light-primary);
+        border-color: var(--light-primary);
+      }
+
+      [data-theme="light"] .input-area {
+        background: #fff5e6;
+        border-top-color: #f5e6d3;
+      }
+
+      .input-wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      #user-input {
+        flex: 1;
+        background: #1e293b;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        color: white;
+        resize: none;
+        max-height: 150px;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spinning {
+        animation: spin 1s linear infinite;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -1000px 0;
+        }
+        100% {
+          background-position: 1000px 0;
+        }
+      }
+
+      /* Apply animations */
+      body {
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      aside {
+        animation: slideInLeft 0.5s ease-out;
+      }
+
+      main {
+        animation: slideInRight 0.5s ease-out;
+      }
+
+      .message {
+        animation: slideUp 0.4s ease-out;
+        position: relative;
+      }
+
+      .message::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+
+      .message.user {
+        animation: slideInRight 0.4s ease-out;
+      }
+
+      .message.ai {
+        animation: slideInLeft 0.4s ease-out;
+      }
+
+      /* Typing indicator animation */
+      .typing-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--text-muted);
+        border-radius: 50%;
+        margin: 0 3px;
+        animation: typingBounce 1.4s infinite;
+      }
+
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-8px);
+        }
+      }
+
+      .item-card {
+        animation: scaleIn 0.3s ease-out;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .item-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      [data-theme="light"] .item-card:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn {
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary:hover {
+        box-shadow: 0 4px 12px rgba(100, 100, 100, 0.4);
+      }
+
+      .btn-danger:hover {
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      }
+
+      .action-btn {
+        transition: all 0.2s;
+      }
+
+      .action-btn:hover {
+        transform: scale(1.2);
+        background: rgba(239, 68, 68, 0.2);
+      }
+
+      #theme-toggle:hover {
+        transform: rotate(30deg);
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary);
+      }
+
+      .logo-icon {
+        transition: transform 0.3s;
+      }
+
+      .logo-icon:hover {
+        transform: rotate(10deg) scale(1.1);
+      }
+
+      input,
+      select,
+      textarea {
+        transition: all 0.2s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+
+      [data-theme="light"] input:focus,
+      [data-theme="light"] select:focus,
+      [data-theme="light"] textarea:focus {
+        box-shadow: 0 0 0 3px rgba(245, 158, 66, 0.2);
+      }
+
+      .tab {
+        transition: all 0.2s;
+      }
+
+      .tab:hover {
+        background: rgba(99, 102, 241, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .tab.active {
+        animation: pulse 0.5s ease-out;
+      }
+
+      /* Loading shimmer effect */
+      .shimmer {
+        background: linear-gradient(
+          90deg,
+          #1e293b 0px,
+          #334155 40px,
+          #1e293b 80px
+        );
+        background-size: 1000px 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      [data-theme="light"] .shimmer {
+        background: linear-gradient(
+          90deg,
+          #fff8f0 0px,
+          #f5e6d3 40px,
+          #fff8f0 80px
+        );
+        background-size: 1000px 100%;
+      }
+
+      /* Status dot pulse */
+      #status-dot {
+        animation: pulse 2s infinite;
+      }
+
+      /* Model status dots */
+      #chat-model-dot,
+      #embed-model-dot {
+        transition: background 0.3s;
+      }
+
+      /* Scroll animation */
+      ::-webkit-scrollbar-thumb {
+        transition: background 0.2s;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #6366f1;
+      }
+
+      [data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+        background: #f59e42;
+      }
+
+      /* Wipe Confirmation Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-content {
+        background: #1e293b;
+        border: 2px solid #ef4444;
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 450px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(239, 68, 68, 0.3);
+        animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      [data-theme="light"] .modal-content {
+        background: #fff8f0;
+        border-color: #ef4444;
+      }
+
+      @keyframes modalPop {
+        from {
+          opacity: 0;
+          transform: scale(0.5) translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .modal-icon {
+        width: 64px;
+        height: 64px;
+        background: #ef444422;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        animation: pulse 2s infinite;
+      }
+
+      /* Generic Center Modal for all confirmations */
+      .center-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        backdrop-filter: blur(6px);
+      }
+
+      .center-modal-overlay.active {
+        display: flex;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .center-modal-content {
+        background: var(--bg-card);
+        border: 2px solid var(--primary);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        text-align: center;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+        animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      [data-theme="light"] .center-modal-content {
+        border-color: var(--light-primary);
+      }
+
+      .center-modal-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 1rem;
+      }
+
+      .center-modal-message {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .center-modal-preview {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+        text-align: left;
+        font-size: 0.85rem;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      [data-theme="light"] .center-modal-preview {
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .center-modal-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+      }
+
+      .center-modal-actions .btn {
+        flex: 1;
+        max-width: 150px;
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ef4444;
+        margin-bottom: 1rem;
+      }
+
+      .modal-warning {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .modal-input {
+        background: #0f172a;
+        border: 2px solid #334155;
+        border-radius: 8px;
+        padding: 1rem;
+        font-size: 1.1rem;
+        text-align: center;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+      }
+
+      .modal-input:focus {
+        border-color: #ef4444;
+        outline: none;
+      }
+
+      [data-theme="light"] .modal-input {
+        background: #fff;
+        border-color: #f5e6d3;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      .modal-actions .btn {
+        flex: 1;
+        max-width: 150px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <aside>
-        <div class="logo-container">
-            <div class="logo-icon">
-                <i data-lucide="package-search" color="white" size="24"></i>
-            </div>
-            <div class="logo-text">
-                <h1>Storage Manager</h1>
-            </div>
-            <button id="theme-toggle" title="Toggle Theme" style="margin-left: auto; background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center;">
-                <i data-lucide="sun" size="20"></i>
-            </button>
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="package-search" color="white" size="24"></i>
         </div>
-
-        <div class="section-title">AI Connection Settings</div>
-        
-        <div class="settings-group">
-            <label for="ai-type">AI Provider</label>
-            <select id="ai-type">
-                <option value="ollama">Ollama</option>
-                <option value="lmstudio">LM Studio</option>
-            </select>
+        <div class="logo-text">
+          <h1>Storage Manager</h1>
         </div>
-
-        <div class="settings-group">
-            <label for="ai-url">Endpoint URL</label>
-            <input type="text" id="ai-url" placeholder="http://localhost:11434">
-            <small style="color: var(--text-muted); font-size: 0.7rem; display: block; margin-top: 4px;">
-                Ollama: 11434, LM Studio: 1234
-            </small>
-        </div>
-
-        <div class="settings-group">
-            <label for="model-select">Model Selecționat</label>
-            <div style="display: flex; gap: 8px;">
-                <select id="model-select">
-                    <option value="">Așteaptă modelele...</option>
-                </select>
-                <button id="refresh-models" title="Refresh Models" style="width: 40px; border-radius: 8px; background: var(--border); border: none; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center;">
-                    <i data-lucide="refresh-cw" size="16"></i>
-                </button>
-            </div>
-        </div>
-
-        <div class="settings-group">
-            <label for="embedding-model-select">Embedding Model</label>
-            <div style="display: flex; gap: 8px;">
-                <select id="embedding-model-select">
-                    <option value="">Select embedding model...</option>
-                </select>
-                <button id="refresh-embedding-models" title="Refresh Embedding Models" style="width: 40px; border-radius: 8px; background: var(--border); border: none; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center;">
-                    <i data-lucide="refresh-cw" size="16"></i>
-                </button>
-            </div>
-            <small style="color: var(--text-muted); font-size: 0.7rem; display: block; margin-top: 4px;">
-                For semantic search (e.g. bge-m3, nomic-embed-text)
-            </small>
-        </div>
-
-        <button class="btn" id="save-settings">
-            <i data-lucide="save" size="18"></i> Save Configuration
+        <button
+          id="theme-toggle"
+          title="Toggle Theme"
+          style="
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <i data-lucide="sun" size="20"></i>
         </button>
+      </div>
 
-        <div class="section-title">Database Management</div>
-        <button class="btn btn-secondary" id="export-json">
-            <i data-lucide="download" size="18"></i> Export Data
-        </button>
-        <button class="btn btn-secondary" id="import-json" style="width: 100%; margin-top: 0.5rem;">
-            <i data-lucide="upload" size="18"></i> Import Data
-        </button>
-        <input type="file" id="import-file" accept=".json" style="display: none;">
-        <button class="btn btn-danger" id="clear-all" style="width: 100%; margin-top: 1rem;">
-            <i data-lucide="trash-2" size="18"></i> Wipe Inventory
-        </button>
-        <div id="wipe-count" style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 0.25rem; display: none;">
-            Click <span id="wipe-clicks-left">3</span> more times to confirm
-        </div>
+      <div class="section-title">AI Connection Settings</div>
 
-        <div id="status-badge" style="margin-top: auto; padding: 0.75rem; border-radius: 8px; background: #0002; font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
-            <div id="status-dot" style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></div>
-            <span id="status-text">Disconnected</span>
+      <div class="settings-group">
+        <label for="ai-type">AI Provider</label>
+        <select id="ai-type">
+          <option value="ollama">Ollama</option>
+          <option value="lmstudio">LM Studio</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <label for="ai-url">Endpoint URL</label>
+        <input type="text" id="ai-url" placeholder="http://localhost:11434" />
+        <small
+          style="
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            display: block;
+            margin-top: 4px;
+          "
+        >
+          Ollama: 11434, LM Studio: 1234
+        </small>
+      </div>
+
+      <div class="settings-group">
+        <label for="model-select">Model Selecționat</label>
+        <div style="display: flex; gap: 8px">
+          <select id="model-select">
+            <option value="">Așteaptă modelele...</option>
+          </select>
+          <button
+            id="refresh-models"
+            title="Refresh Models"
+            style="
+              width: 40px;
+              border-radius: 8px;
+              background: var(--border);
+              border: none;
+              cursor: pointer;
+              color: white;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <i data-lucide="refresh-cw" size="16"></i>
+          </button>
         </div>
+      </div>
+
+      <div class="settings-group">
+        <label for="search-model-select">Model pentru Căutare (Fast)</label>
+        <div style="display: flex; gap: 8px">
+          <select id="search-model-select">
+            <option value="">Așteaptă modelele...</option>
+          </select>
+        </div>
+        <small style="color: var(--text-muted); font-size: 0.7rem; display: block; margin-top: 4px;">
+          Model rapid (ex: llama3) folosit pentru a găsi articolele relevante.
+        </small>
+      </div>
+
+      <div class="settings-group">
+        <label for="embedding-model-select">Embedding Model</label>
+        <div style="display: flex; gap: 8px">
+          <select id="embedding-model-select">
+            <option value="">Select embedding model...</option>
+          </select>
+          <button
+            id="refresh-embedding-models"
+            title="Refresh Embedding Models"
+            style="
+              width: 40px;
+              border-radius: 8px;
+              background: var(--border);
+              border: none;
+              cursor: pointer;
+              color: white;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <i data-lucide="refresh-cw" size="16"></i>
+          </button>
+        </div>
+        <small
+          style="
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            display: block;
+            margin-top: 4px;
+          "
+        >
+          For semantic search (e.g. bge-m3, nomic-embed-text)
+        </small>
+      </div>
+
+      <button class="btn" id="save-settings">
+        <i data-lucide="save" size="18"></i> Save Configuration
+      </button>
+
+      <div class="section-title">Database Management</div>
+      <button class="btn btn-secondary" id="export-json">
+        <i data-lucide="download" size="18"></i> Export Data
+      </button>
+      <button
+        class="btn btn-secondary"
+        id="import-json"
+        style="width: 100%; margin-top: 0.5rem"
+      >
+        <i data-lucide="upload" size="18"></i> Import Data
+      </button>
+      <input
+        type="file"
+        id="import-file"
+        accept=".json"
+        style="display: none"
+      />
+      <button
+        class="btn btn-danger"
+        id="clear-all"
+        style="width: 100%; margin-top: 1rem"
+      >
+        <i data-lucide="trash-2" size="18"></i> Wipe Inventory
+      </button>
+      <div
+        id="wipe-count"
+        style="
+          font-size: 0.7rem;
+          color: var(--text-muted);
+          text-align: center;
+          margin-top: 0.25rem;
+          display: none;
+        "
+      >
+        Click <span id="wipe-clicks-left">3</span> more times to confirm
+      </div>
+
+      <div
+        id="status-badge"
+        style="
+          margin-top: auto;
+          padding: 0.75rem;
+          border-radius: 8px;
+          background: #0002;
+          font-size: 0.75rem;
+          color: var(--text-muted);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        "
+      >
+        <div
+          id="status-dot"
+          style="
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+          "
+        ></div>
+        <span id="status-text">Disconnected</span>
+      </div>
     </aside>
 
     <main>
-        <header>
-            <div class="tabs">
-                <div class="tab active" data-view="inventory">
-                    <i data-lucide="list" size="16" style="display:inline; vertical-align:middle;"></i> Inventory
-                </div>
-                <div class="tab" data-view="chat">
-                    <i data-lucide="message-square" size="16" style="display:inline; vertical-align:middle;"></i> AI Assistant
-                </div>
-            </div>
-            <div style="display: flex; gap: 1rem; align-items: center;">
-                <div id="item-count" style="font-size: 0.85rem; color: var(--text-muted);">
-                    0 items tracked
-                </div>
-                <div id="model-status" style="font-size: 0.75rem; color: var(--text-muted); display: flex; gap: 8px; align-items: center;">
-                    <span style="display: flex; align-items: center; gap: 4px;">
-                        <span style="width: 6px; height: 6px; background: #ef4444; border-radius: 50%;" id="chat-model-dot"></span>
-                        Chat: <span id="chat-model-name">-</span>
-                    </span>
-                    <span style="display: flex; align-items: center; gap: 4px;">
-                        <span style="width: 6px; height: 6px; background: #ef4444; border-radius: 50%;" id="embed-model-dot"></span>
-                        Embed: <span id="embed-model-name">-</span>
-                    </span>
-                </div>
-            </div>
-        </header>
+      <header>
+        <div class="tabs">
+          <div class="tab active" data-view="inventory">
+            <i
+              data-lucide="list"
+              size="16"
+              style="display: inline; vertical-align: middle"
+            ></i>
+            Inventory
+          </div>
+          <div class="tab" data-view="chat">
+            <i
+              data-lucide="message-square"
+              size="16"
+              style="display: inline; vertical-align: middle"
+            ></i>
+            AI Assistant
+          </div>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center">
+          <div
+            id="item-count"
+            style="font-size: 0.85rem; color: var(--text-muted)"
+          >
+            0 items tracked
+          </div>
+          <div
+            id="model-status"
+            style="
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              display: flex;
+              gap: 8px;
+              align-items: center;
+            "
+          >
+            <span style="display: flex; align-items: center; gap: 4px">
+              <span
+                style="
+                  width: 6px;
+                  height: 6px;
+                  background: #ef4444;
+                  border-radius: 50%;
+                "
+                id="chat-model-dot"
+              ></span>
+              Chat: <span id="chat-model-name">-</span>
+            </span>
+            <span style="display: flex; align-items: center; gap: 4px">
+              <span
+                style="
+                  width: 6px;
+                  height: 6px;
+                  background: #ef4444;
+                  border-radius: 50%;
+                "
+                id="embed-model-dot"
+              ></span>
+              Embed: <span id="embed-model-name">-</span>
+            </span>
+          </div>
+        </div>
+      </header>
 
-        <!-- Inventory View -->
-        <div id="inventory-view" class="active">
-            <div class="add-item-form">
-                <div class="settings-group" style="margin:0">
-                    <label>Item Name</label>
-                    <input type="text" id="new-item-name" placeholder="e.g. Blue Toolbox">
-                </div>
-                <div class="settings-group" style="margin:0">
-                    <label>Location</label>
-                    <input type="text" id="new-item-loc" placeholder="e.g. Garage Shelf 2">
-                </div>
-                <div class="settings-group" style="margin:0">
-                    <label>Tags / Category</label>
-                    <input type="text" id="new-item-tags" placeholder="tools, heavy">
-                </div>
-                <button class="btn" id="add-item-btn" style="height: 42px;">
-                    <i data-lucide="plus" size="20"></i> Add
-                </button>
-            </div>
-
-            <div class="item-list" id="item-list">
-                <!-- Items populated here -->
-            </div>
+      <!-- Inventory View -->
+      <div id="inventory-view" class="active">
+        <div class="add-item-form">
+          <div class="settings-group" style="margin: 0">
+            <label>Item Name</label>
+            <input
+              type="text"
+              id="new-item-name"
+              placeholder="e.g. Blue Toolbox"
+            />
+          </div>
+          <div class="settings-group" style="margin: 0">
+            <label>Location</label>
+            <input
+              type="text"
+              id="new-item-loc"
+              placeholder="e.g. Garage Shelf 2"
+            />
+          </div>
+          <div class="settings-group" style="margin: 0">
+            <label>Tags / Category</label>
+            <input type="text" id="new-item-tags" placeholder="tools, heavy" />
+          </div>
+          <button class="btn" id="add-item-btn" style="height: 42px">
+            <i data-lucide="plus" size="20"></i> Add
+          </button>
         </div>
 
-        <!-- Chat View -->
-        <div id="chat-view">
-            <div id="chat-container">
-                <div class="message ai">
-                    Hello! I am your Home Storage Assistant. 
-
-**How to use me:**
-- 🗣️ **Add items**: Say "I have screwdriver on shelf blue" - I'll extract details and ask for confirmation
-- 🗑️ **Delete items**: Say "remove screwdriver" or "I no longer have hammer" - I'll ask for confirmation
-- ✅ **Confirm**: Reply "yes" to add/remove items
-- ❌ **Cancel**: Reply "no" to cancel
-- 🔍 **Search**: Ask "Where is my hammer?" or "What's in the garage?"
-- 🗑️ **Wipe All**: Click "Wipe Inventory" 3 times + type "WIPE" to clear everything
-
-I use your chat model (translategemma) to understand requests!
-                </div>
-            </div>
-            <div class="input-area">
-                <div class="input-wrapper">
-                    <textarea id="user-input" placeholder="Ask about your items (e.g., 'Where is my hammer?')" rows="1"></textarea>
-                    <button class="btn" id="send-btn" style="width: 50px; height: 50px; margin: 0;">
-                        <i data-lucide="send" size="20"></i>
-                    </button>
-                </div>
-            </div>
+        <!-- Search Bar -->
+        <div style="margin-bottom: 1.5rem; position: relative;">
+            <i data-lucide="search" size="18" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;"></i>
+            <input type="text" id="inventory-search" placeholder="Search inventory items (name, location or tags)..." style="padding-left: 2.75rem;">
         </div>
+
+        <div class="item-list" id="item-list">
+          <!-- Items populated here -->
+        </div>
+      </div>
+
+      <!-- Chat View -->
+      <div id="chat-view">
+        <div id="chat-container">
+          <div class="message ai">
+            Hello! I am your Home Storage Assistant. / Salut! Sunt asistentul
+            tău pentru gestionarea depozitării. **How to use me: / Cum să mă
+            folosești:** 🗣️ **Add items / Adaugă articole**: - EN: "I have
+            screwdriver on shelf blue" - RO: "Am o șurubelniță pe raftul
+            albastru" - I'll extract details and ask for confirmation / Voi
+            extrage detaliile și voi cere confirmare 🗑️ **Delete items / Șterge
+            articole**: - EN: "remove screwdriver" or "I no longer have hammer"
+            - RO: "șterge șurubelnița" sau "nu mai am ciocanul" - I'll ask for
+            confirmation / Voi cere confirmare ✅ **Confirm / Confirmă**: Reply
+            "yes" / "da" ❌ **Cancel / Anulează**: Reply "no" / "nu" 🔍 **Search
+            / Caută**: - EN: "Where is my hammer?" - RO: "Unde este ciocanul
+            meu?" 🗑️ **Wipe All / Șterge tot**: Click "Wipe Inventory" 3 times +
+            type "WIPE" I understand both English and Romanian! / Înțeleg atât
+            engleza cât și româna!
+          </div>
+        </div>
+        <div class="input-area">
+          <div class="mode-toggle-container" id="mode-toggle">
+            <button class="mode-btn active" data-mode="chat" title="Just chatting, no inventory">
+               😊 Normal Chat
+            </button>
+            <button class="mode-btn" data-mode="search" title="Search items in inventory">
+               🔎 Search Tools
+            </button>
+            <button class="mode-btn" data-mode="action" title="Add or Delete items">
+               📦 Actions
+            </button>
+          </div>
+          <div class="input-wrapper">
+            <textarea
+              id="user-input"
+              placeholder="Ask about your items (e.g., 'Where is my hammer?')"
+              rows="1"
+            ></textarea>
+            <button
+              class="btn"
+              id="send-btn"
+              style="width: 50px; height: 50px; margin: 0"
+            >
+              <i data-lucide="send" size="20"></i>
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- Wipe Confirmation Modal -->
     <div class="modal-overlay" id="wipe-modal">
-        <div class="modal-content">
-            <div class="modal-icon">
-                <i data-lucide="alert-triangle" color="#ef4444" size="32"></i>
-            </div>
-            <h2 class="modal-title">⚠️ Wipe All Inventory?</h2>
-            <p class="modal-warning">
-                This will <strong>permanently delete</strong> all items from your inventory.<br>
-                This action <strong>cannot be undone</strong>.
-            </p>
-            <input type="text" class="modal-input" id="wipe-confirm-input" placeholder="Type WIPE to confirm" maxlength="10">
-            <div class="modal-actions">
-                <button class="btn btn-secondary" id="wipe-cancel-btn">
-                    <i data-lucide="x" size="18"></i> Cancel
-                </button>
-                <button class="btn btn-danger" id="wipe-confirm-btn" disabled>
-                    <i data-lucide="trash-2" size="18"></i> WIPE ALL
-                </button>
-            </div>
+      <div class="modal-content">
+        <div class="modal-icon">
+          <i data-lucide="alert-triangle" color="#ef4444" size="32"></i>
         </div>
+        <h2 class="modal-title">⚠️ Wipe All Inventory?</h2>
+        <p class="modal-warning">
+          This will <strong>permanently delete</strong> all items from your
+          inventory.<br />
+          This action <strong>cannot be undone</strong>.
+        </p>
+        <input
+          type="text"
+          class="modal-input"
+          id="wipe-confirm-input"
+          placeholder="Type WIPE to confirm"
+          maxlength="10"
+        />
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="wipe-cancel-btn">
+            <i data-lucide="x" size="18"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="wipe-confirm-btn" disabled>
+            <i data-lucide="trash-2" size="18"></i> WIPE ALL
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generic Center Modal -->
+    <div class="center-modal-overlay" id="center-modal">
+      <div class="center-modal-content">
+        <div class="modal-icon" id="center-modal-icon">
+          <i data-lucide="info" color="#6366f1" size="32"></i>
+        </div>
+        <h2 class="center-modal-title" id="center-modal-title">Title</h2>
+        <p class="center-modal-message" id="center-modal-message">Message</p>
+        <div
+          class="center-modal-preview"
+          id="center-modal-preview"
+          style="display: none"
+        ></div>
+        <div class="center-modal-actions" id="center-modal-actions">
+          <button class="btn btn-secondary" id="center-modal-cancel">
+            <i data-lucide="x" size="18"></i> Cancel
+          </button>
+          <button class="btn btn-primary" id="center-modal-confirm">
+            <i data-lucide="check" size="18"></i> Confirm
+          </button>
+        </div>
+      </div>
     </div>
 
     <script>
-        // Theme Management
-        let currentTheme = localStorage.getItem('sm_theme') || 'dark';
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        
-        function applyTheme(theme) {
-            if (theme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                themeToggleBtn.innerHTML = '<i data-lucide="moon" size="20"></i>';
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-                themeToggleBtn.innerHTML = '<i data-lucide="sun" size="20"></i>';
-            }
-            lucide.createIcons();
+      // Theme Management
+      let currentTheme = localStorage.getItem("sm_theme") || "dark";
+      const themeToggleBtn = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          themeToggleBtn.innerHTML = '<i data-lucide="moon" size="20"></i>';
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtn.innerHTML = '<i data-lucide="sun" size="20"></i>';
         }
-        
-        // Apply saved theme on load
+        lucide.createIcons();
+      }
+
+      // Apply saved theme on load
+      applyTheme(currentTheme);
+
+      // Theme toggle button
+      themeToggleBtn.addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("sm_theme", currentTheme);
         applyTheme(currentTheme);
-        
-        // Theme toggle button
-        themeToggleBtn.addEventListener('click', () => {
-            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('sm_theme', currentTheme);
-            applyTheme(currentTheme);
-        });
+      });
 
-        // State
-        let items = JSON.parse(localStorage.getItem('home_inventory') || '[]');
-        let config = JSON.parse(localStorage.getItem('sm_config') || JSON.stringify({
-            aiType: 'ollama',
-            aiUrl: 'http://localhost:11434',
-            modelName: 'llama3',
-            embeddingModel: 'bge-m3'
-        }));
+      // Center Modal Helper Functions
+      const centerModal = document.getElementById("center-modal");
+      const centerModalTitle = document.getElementById("center-modal-title");
+      const centerModalMessage = document.getElementById(
+        "center-modal-message",
+      );
+      const centerModalPreview = document.getElementById(
+        "center-modal-preview",
+      );
+      const centerModalConfirm = document.getElementById(
+        "center-modal-confirm",
+      );
+      const centerModalCancel = document.getElementById("center-modal-cancel");
+      const centerModalIcon = document.getElementById("center-modal-icon");
 
-        // State for pending item addition
-        let pendingItem = null;
-        let pendingDeletion = null; // For chat-based deletion confirmation
-        let wipeClickCount = 0; // Track wipe button clicks
+      let modalConfirmCallback = null;
+      let modalCancelCallback = null;
 
-        // DOM Elements
-        const itemView = document.getElementById('inventory-view');
-        const chatView = document.getElementById('chat-view');
-        const chatContainer = document.getElementById('chat-container');
-        const itemList = document.getElementById('item-list');
-        const userInput = document.getElementById('user-input');
-        const itemCount = document.getElementById('item-count');
+      function showCenterModal(options) {
+        const {
+          title = "Confirm",
+          message = "",
+          preview = null,
+          confirmText = "Confirm",
+          cancelText = "Cancel",
+          icon = "info",
+          iconColor = "#6366f1",
+          showCancel = true,
+          onConfirm = null,
+          onCancel = null,
+        } = options;
 
-        // Config Elements
-        const aiTypeSelect = document.getElementById('ai-type');
-        const aiUrlInput = document.getElementById('ai-url');
-        const modelSelect = document.getElementById('model-select');
-        const refreshModelsBtn = document.getElementById('refresh-models');
-        const embeddingModelSelect = document.getElementById('embedding-model-select');
-        const refreshEmbeddingModelsBtn = document.getElementById('refresh-embedding-models');
-        const saveSettingsBtn = document.getElementById('save-settings');
+        centerModalTitle.textContent = title;
+        centerModalMessage.innerHTML = message;
 
-        // Initialize Config UI
-        aiTypeSelect.value = config.aiType;
-        aiUrlInput.value = config.aiUrl;
-        if (config.embeddingModel) {
-            embeddingModelSelect.value = config.embeddingModel;
+        if (preview) {
+          centerModalPreview.style.display = "block";
+          centerModalPreview.innerHTML = preview;
+        } else {
+          centerModalPreview.style.display = "none";
         }
 
-        // View Toggling
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                
-                const view = tab.getAttribute('data-view');
-                if (view === 'inventory') {
-                    itemView.classList.add('active');
-                    chatView.classList.remove('active');
-                } else {
-                    itemView.classList.remove('active');
-                    chatView.classList.add('active');
-                }
-            });
-        });
+        centerModalConfirm.innerHTML = `<i data-lucide="check" size="18"></i> ${confirmText}`;
+        centerModalCancel.innerHTML = `<i data-lucide="x" size="18"></i> ${cancelText}`;
+        centerModalCancel.style.display = showCancel ? "flex" : "none";
 
-        // Inventory Logic
-        function renderItems() {
-            itemList.innerHTML = '';
-            items.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = 'item-card';
-                card.innerHTML = `
+        // Set icon
+        const iconColors = {
+          info: "#6366f1",
+          success: "#22c55e",
+          warning: "#f59e42",
+          danger: "#ef4444",
+          question: "#6366f1",
+        };
+        centerModalIcon.innerHTML = `<i data-lucide="alert-${icon === "success" ? "circle" : icon === "danger" ? "triangle" : "circle"}" color="${iconColor}" size="32"></i>`;
+
+        modalConfirmCallback = onConfirm;
+        modalCancelCallback = onCancel;
+
+        centerModal.classList.add("active");
+        lucide.createIcons();
+      }
+
+      function hideCenterModal() {
+        centerModal.classList.remove("active");
+        modalConfirmCallback = null;
+        modalCancelCallback = null;
+      }
+
+      // Center modal event listeners
+      centerModalConfirm.addEventListener("click", () => {
+        if (modalConfirmCallback) modalConfirmCallback();
+        hideCenterModal();
+      });
+
+      centerModalCancel.addEventListener("click", () => {
+        if (modalCancelCallback) modalCancelCallback();
+        hideCenterModal();
+      });
+
+      centerModal.addEventListener("click", (e) => {
+        if (e.target === centerModal) {
+          if (modalCancelCallback) modalCancelCallback();
+          hideCenterModal();
+        }
+      });
+
+      // State
+      let items = [];
+      try {
+        const savedItems = localStorage.getItem("home_inventory");
+        if (savedItems) {
+          items = JSON.parse(savedItems);
+        }
+      } catch (e) {
+        console.warn("Failed to load items from localStorage:", e);
+      }
+      let config = {
+        aiType: "ollama",
+        aiUrl: "http://localhost:11434",
+        modelName: "",
+        searchModel: "",
+        embeddingModel: "",
+      };
+      try {
+        const savedConfig = localStorage.getItem("sm_config");
+        if (savedConfig) {
+          const parsed = JSON.parse(savedConfig);
+          config = { ...config, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Failed to load config from localStorage:", e);
+      }
+
+      // State for pending item addition
+      let pendingItem = null;
+      let pendingDeletion = null; // For chat-based deletion confirmation
+      let wipeClickCount = 0; // Track wipe button clicks
+      let currentChatMode = "chat"; // Default mode
+
+      // DOM Elements
+      const itemView = document.getElementById("inventory-view");
+      const chatView = document.getElementById("chat-view");
+      const chatContainer = document.getElementById("chat-container");
+      const itemList = document.getElementById("item-list");
+      const userInput = document.getElementById("user-input");
+      const itemCount = document.getElementById("item-count");
+
+      // Config Elements
+      const aiTypeSelect = document.getElementById("ai-type");
+      const aiUrlInput = document.getElementById("ai-url");
+      const modelSelect = document.getElementById("model-select");
+      const refreshModelsBtn = document.getElementById("refresh-models");
+      const searchModelSelect = document.getElementById("search-model-select");
+      const embeddingModelSelect = document.getElementById(
+        "embedding-model-select",
+      );
+
+      const refreshEmbeddingModelsBtn = document.getElementById(
+        "refresh-embedding-models",
+      );
+      const saveSettingsBtn = document.getElementById("save-settings");
+
+      // Initialize Config UI
+      aiTypeSelect.value = config.aiType;
+      aiUrlInput.value = config.aiUrl;
+      if (config.embeddingModel) {
+        embeddingModelSelect.value = config.embeddingModel;
+      }
+
+      // View Toggling
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          const view = tab.getAttribute("data-view");
+          if (view === "inventory") {
+            itemView.classList.add("active");
+            chatView.classList.remove("active");
+          } else {
+            itemView.classList.remove("active");
+            chatView.classList.add("active");
+          }
+        });
+      });
+
+      // Mode Switcher Logic
+      const modeButtons = document.querySelectorAll(".mode-btn");
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modeButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentChatMode = btn.getAttribute("data-mode");
+          
+          // Update placeholder based on mode
+          if (currentChatMode === "chat") {
+            userInput.placeholder = "Talk about anything (general chitchat)...";
+          } else if (currentChatMode === "search") {
+            userInput.placeholder = "Search inventory (e.g., 'Where is my hammer?')";
+          } else {
+            userInput.placeholder = "Add or delete items (e.g., 'I have a saw in the shed')";
+          }
+        });
+      });
+
+      // Inventory Logic
+      function renderItems(filter = "") {
+        itemList.innerHTML = "";
+        const lowerFilter = filter.toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item, index) => {
+          const isMatch = !filter || 
+            item.name.toLowerCase().includes(lowerFilter) || 
+            item.location.toLowerCase().includes(lowerFilter) || 
+            (item.tags && item.tags.toLowerCase().includes(lowerFilter));
+            
+          if (!isMatch) return;
+
+          visibleCount++;
+          const card = document.createElement("div");
+          card.className = "item-card";
+          card.innerHTML = `
                     <div class="item-info">
                         <h3>${item.name}</h3>
                         <p><i data-lucide="map-pin" size="12" style="display:inline"></i> ${item.location}</p>
-                        <small>${item.tags || 'no tags'}</small>
+                        <small>${item.tags || "no tags"}</small>
                     </div>
                     <div class="item-actions">
                         <button class="action-btn" onclick="deleteItem(${index})" title="Delete item">
@@ -795,755 +1611,1014 @@ I use your chat model (translategemma) to understand requests!
                         </button>
                     </div>
                 `;
-                itemList.appendChild(card);
+          itemList.appendChild(card);
+        });
+        lucide.createIcons();
+
+        if (filter) {
+          itemCount.textContent = `${visibleCount} of ${items.length} items found`;
+        } else {
+          itemCount.textContent = `${items.length} items tracked`;
+        }
+
+        localStorage.setItem("home_inventory", JSON.stringify(items));
+        // Auto-save to file
+        saveToFile();
+      }
+
+      // Auto-save to JSON file on server
+      let saveTimeout;
+      function saveToFile() {
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(async () => {
+          try {
+            await fetch("/api/save", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(items),
             });
-            lucide.createIcons();
-            itemCount.textContent = `${items.length} items tracked`;
-            localStorage.setItem('home_inventory', JSON.stringify(items));
-            // Auto-save to file
-            saveToFile();
-        }
+            console.log("✅ Auto-saved to inventory_data.json");
+          } catch (err) {
+            console.error("Auto-save failed:", err);
+          }
+        }, 1000); // Debounce saves
+      }
 
-        // Auto-save to JSON file on server
-        let saveTimeout;
-        function saveToFile() {
-            clearTimeout(saveTimeout);
-            saveTimeout = setTimeout(async () => {
-                try {
-                    await fetch('/api/save', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(items)
-                    });
-                    console.log('✅ Auto-saved to inventory_data.json');
-                } catch (err) {
-                    console.error('Auto-save failed:', err);
-                }
-            }, 1000); // Debounce saves
-        }
-
-        // Load from JSON file on startup
-        async function loadFromFile() {
-            try {
-                const resp = await fetch('/api/load');
-                if (resp.ok) {
-                    const data = await resp.json();
-                    if (Array.isArray(data) && data.length > 0) {
-                        items = data;
-                        console.log('✅ Loaded from inventory_data.json');
-                        renderItems();
-                        return true;
-                    }
-                }
-            } catch (err) {
-                console.error('Load from file failed:', err);
+      // Load from JSON file on startup
+      async function loadFromFile() {
+        try {
+          const resp = await fetch("/api/load");
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data) && data.length > 0) {
+              items = data;
+              console.log("✅ Loaded from inventory_data.json");
+              renderItems();
+              return true;
             }
-            return false;
+          }
+        } catch (err) {
+          console.error("Load from file failed:", err);
         }
+        return false;
+      }
 
-        document.getElementById('add-item-btn').addEventListener('click', () => {
-            const name = document.getElementById('new-item-name').value.trim();
-            const loc = document.getElementById('new-item-loc').value.trim();
-            const tags = document.getElementById('new-item-tags').value.trim();
+      document.getElementById("add-item-btn").addEventListener("click", () => {
+        const name = document.getElementById("new-item-name").value.trim();
+        const loc = document.getElementById("new-item-loc").value.trim();
+        const tags = document.getElementById("new-item-tags").value.trim();
 
-            if (name && loc) {
-                items.push({ name, location: loc, tags });
-                renderItems();
-                document.getElementById('new-item-name').value = '';
-                document.getElementById('new-item-loc').value = '';
-                document.getElementById('new-item-tags').value = '';
-            }
+        if (name && loc) {
+          items.push({ name, location: loc, tags });
+          // Clear search and render all
+          document.getElementById("inventory-search").value = "";
+          renderItems();
+          document.getElementById("new-item-name").value = "";
+          document.getElementById("new-item-loc").value = "";
+          document.getElementById("new-item-tags").value = "";
+        }
+      });
+
+      document.getElementById("inventory-search").addEventListener("input", (e) => {
+        renderItems(e.target.value);
+      });
+
+      window.deleteItem = (index) => {
+        const item = items[index];
+        showCenterModal({
+          title: "Delete Item?",
+          message: `Remove "<strong>${item.name}</strong>" from <strong>${item.location}</strong>?`,
+          icon: "danger",
+          iconColor: "#ef4444",
+          confirmText: "Delete",
+          onConfirm: () => {
+            items.splice(index, 1);
+            const currentFilter = document.getElementById("inventory-search")?.value || "";
+            renderItems(currentFilter);
+            appendMessage("ai", `🗑️ Removed **${item.name}** from inventory.`);
+          },
         });
+      };
 
-        window.deleteItem = (index) => {
-            const item = items[index];
-            if (confirm(`Remove "${item.name}" from ${item.location} from inventory?`)) {
-                items.splice(index, 1);
-                renderItems();
+      // Model Management Logic
+      async function fetchModels() {
+        const target =
+          config.aiType === "ollama"
+            ? `${config.aiUrl}/api/tags`
+            : `${config.aiUrl}/v1/models`;
+
+        console.log("Fetching chat models from:", target);
+        refreshModelsBtn.disabled = true;
+        refreshModelsBtn.style.opacity = "0.5";
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 30000); // Relaxed to 30s
+
+          const resp = await fetch("/proxy", {
+            method: "GET",
+            headers: {
+              "X-Target-URL": target,
+              "Cache-Control": "no-cache",
+            },
+            signal: controller.signal,
+          });
+          clearTimeout(timeoutId);
+
+          console.log("Response status:", resp.status);
+
+          if (!resp.ok) {
+            const errText = await resp.text();
+            throw new Error(`Server responded ${resp.status}: ${errText}`);
+          }
+
+          const data = await resp.json();
+          console.log("Received data:", data);
+          modelSelect.innerHTML = "";
+
+          let modelList = [];
+          if (config.aiType === "ollama") {
+            modelList = (data.models || []).map((m) => m.name);
+          } else {
+            modelList = (data.data || []).map((m) => m.id);
+          }
+
+          console.log("Chat model list:", modelList);
+
+          if (modelList.length === 0) {
+            modelSelect.innerHTML =
+              '<option value="">No models found - run: ollama pull llama3</option>';
+          } else {
+            modelSelect.innerHTML = "";
+            searchModelSelect.innerHTML = "";
+            modelList.forEach((modelName) => {
+              const opt = document.createElement("option");
+              opt.value = modelName;
+              opt.textContent = modelName;
+              modelSelect.appendChild(opt);
+              
+              const optSearch = document.createElement("option");
+              optSearch.value = modelName;
+              optSearch.textContent = modelName;
+              searchModelSelect.appendChild(optSearch);
+            });
+
+            if (config.modelName && modelList.includes(config.modelName)) {
+              modelSelect.value = config.modelName;
             }
-        };
-
-        // Model Management Logic
-        async function fetchModels() {
-            const target = config.aiType === 'ollama' ? `${config.aiUrl}/api/tags` : `${config.aiUrl}/v1/models`;
-
-            console.log('Fetching chat models from:', target);
-            refreshModelsBtn.disabled = true;
-            refreshModelsBtn.style.opacity = '0.5';
-
-            try {
-                const resp = await fetch("/proxy", {
-                    method: 'GET',
-                    headers: { 
-                        'X-Target-URL': target,
-                        'Cache-Control': 'no-cache'
-                    },
-                    signal: AbortSignal.timeout(30000) // 30 second timeout
-                });
-
-                console.log('Response status:', resp.status);
-
-                if (!resp.ok) {
-                    const errText = await resp.text();
-                    throw new Error(`Server responded ${resp.status}: ${errText}`);
-                }
-
-                const data = await resp.json();
-                console.log('Received data:', data);
-                modelSelect.innerHTML = '';
-
-                let modelList = [];
-                if (config.aiType === 'ollama') {
-                    modelList = (data.models || []).map(m => m.name);
-                } else {
-                    modelList = (data.data || []).map(m => m.id);
-                }
-
-                console.log('Chat model list:', modelList);
-
-                if (modelList.length === 0) {
-                    modelSelect.innerHTML = '<option value="">No models found - run: ollama pull llama3</option>';
-                } else {
-                    modelList.forEach(modelName => {
-                        const opt = document.createElement('option');
-                        opt.value = modelName;
-                        opt.textContent = modelName;
-                        modelSelect.appendChild(opt);
-                    });
-
-                    if (config.modelName && modelList.includes(config.modelName)) {
-                        modelSelect.value = config.modelName;
-                    }
-                }
-
-                checkStatus();
-                updateModelStatus();
-            } catch (err) {
-                console.error('Fetch chat models error:', err);
-                let errorMsg = 'Cannot connect to AI server';
-                if (config.aiType === 'ollama') {
-                    if (err.name === 'TimeoutError') {
-                        errorMsg = 'Timeout - Ollama is slow to respond';
-                    } else {
-                        errorMsg = 'Ollama not running! Start it with: ollama serve';
-                    }
-                }
-                modelSelect.innerHTML = `<option value="">${errorMsg}</option>`;
-                checkStatus(false);
-            } finally {
-                refreshModelsBtn.disabled = false;
-                refreshModelsBtn.style.opacity = '1';
+            if (config.searchModel && modelList.includes(config.searchModel)) {
+              searchModelSelect.value = config.searchModel;
             }
-        }
+          }
 
-        async function fetchEmbeddingModels() {
-            const target = `${config.aiUrl}/api/tags`;
-
-            console.log('Fetching all models for embedding selection...');
-            refreshEmbeddingModelsBtn.disabled = true;
-            refreshEmbeddingModelsBtn.style.opacity = '0.5';
-
-            try {
-                const resp = await fetch("/proxy", {
-                    method: 'GET',
-                    headers: { 
-                        'X-Target-URL': target,
-                        'Cache-Control': 'no-cache'
-                    },
-                    signal: AbortSignal.timeout(30000)
-                });
-
-                console.log('Response status:', resp.status);
-
-                if (!resp.ok) {
-                    const errText = await resp.text();
-                    throw new Error(`Server responded ${resp.status}: ${errText}`);
-                }
-
-                const data = await resp.json();
-                console.log('Received data:', data);
-                embeddingModelSelect.innerHTML = '';
-
-                // Get ALL models - user can select any model for embedding tasks
-                const allModels = (data.models || []).map(m => m.name);
-
-                console.log('All available models:', allModels);
-
-                // Separate embedding models from chat models for better organization
-                const embeddingModels = allModels.filter(name => {
-                    const lowerName = name.toLowerCase();
-                    return lowerName.includes('embed') || 
-                           lowerName.includes('bge') || 
-                           lowerName.includes('m3');
-                });
-
-                const otherModels = allModels.filter(name => !embeddingModels.includes(name));
-
-                // Add embedding models first
-                if (embeddingModels.length > 0) {
-                    const embedGroup = document.createElement('optgroup');
-                    embedGroup.label = '── Embedding Models ──';
-                    embeddingModels.forEach(modelName => {
-                        const opt = document.createElement('option');
-                        opt.value = modelName;
-                        opt.textContent = modelName;
-                        embedGroup.appendChild(opt);
-                    });
-                    embeddingModelSelect.appendChild(embedGroup);
-                }
-
-                // Add other models (in case user wants to use chat model for embeddings)
-                if (otherModels.length > 0) {
-                    const otherGroup = document.createElement('optgroup');
-                    otherGroup.label = '── Other Models ──';
-                    otherModels.forEach(modelName => {
-                        const opt = document.createElement('option');
-                        opt.value = modelName;
-                        opt.textContent = modelName;
-                        otherGroup.appendChild(opt);
-                    });
-                    embeddingModelSelect.appendChild(otherGroup);
-                }
-
-                // Set saved embedding model if it exists
-                if (config.embeddingModel && allModels.includes(config.embeddingModel)) {
-                    embeddingModelSelect.value = config.embeddingModel;
-                }
-
-                console.log('✅ Both model lists loaded successfully!');
-                updateModelStatus();
-            } catch (err) {
-                console.error('Fetch embedding models error:', err);
-                embeddingModelSelect.innerHTML = '<option value="">Error loading models</option>';
-            } finally {
-                refreshEmbeddingModelsBtn.disabled = false;
-                refreshEmbeddingModelsBtn.style.opacity = '1';
-            }
-        }
-
-        saveSettingsBtn.addEventListener('click', () => {
-            config = {
-                aiType: aiTypeSelect.value,
-                aiUrl: aiUrlInput.value.replace(/\/$/, ''),
-                modelName: modelSelect.value,
-                embeddingModel: embeddingModelSelect.value
-            };
-            localStorage.setItem('sm_config', JSON.stringify(config));
-            alert('Settings saved!');
-            fetchModels();
-            fetchEmbeddingModels();
-        });
-
-        async function checkStatus(forceOffline = null) {
-            const statusDot = document.getElementById('status-dot');
-            const statusText = document.getElementById('status-text');
-
-            if (forceOffline === false) {
-                statusDot.style.background = '#ef4444';
-                statusText.textContent = 'Disconnected';
-                return;
-            }
-
-            try {
-                // Check if our server proxy is responding
-                const resp = await fetch("/");
-                if (resp.ok) {
-                    statusDot.style.background = '#22c55e';
-                    statusText.textContent = 'Proxy Online | ' + config.aiType;
-                }
-            } catch (e) {
-                statusDot.style.background = '#ef4444';
-                statusText.textContent = 'Offline (Launch START_STORAGE.bat)';
-            }
-        }
-
-        // Update model status indicators in header
-        function updateModelStatus() {
-            const chatModelDot = document.getElementById('chat-model-dot');
-            const chatModelName = document.getElementById('chat-model-name');
-            const embedModelDot = document.getElementById('embed-model-dot');
-            const embedModelName = document.getElementById('embed-model-name');
-
-            if (modelSelect.value) {
-                chatModelDot.style.background = '#22c55e';
-                chatModelName.textContent = modelSelect.value;
+          checkStatus();
+          updateModelStatus();
+        } catch (err) {
+          console.error("Fetch chat models error:", err);
+          let errorMsg = "Cannot connect to AI server";
+          if (config.aiType === "ollama") {
+            if (err.name === "TimeoutError") {
+              errorMsg = "Timeout - Ollama is slow to respond";
             } else {
-                chatModelDot.style.background = '#ef4444';
-                chatModelName.textContent = 'None';
+              errorMsg = "Ollama not running! Start it with: ollama serve";
             }
-
-            if (embeddingModelSelect.value) {
-                embedModelDot.style.background = '#22c55e';
-                embedModelName.textContent = embeddingModelSelect.value;
-            } else {
-                embedModelDot.style.background = '#ef4444';
-                embedModelName.textContent = 'None';
-            }
+          }
+          modelSelect.innerHTML = `<option value="">${errorMsg}</option> <option value="llama3">Manual: llama3</option> <option value="phi3">Manual: phi3</option>`;
+          checkStatus(false);
+        } finally {
+          refreshModelsBtn.disabled = false;
+          refreshModelsBtn.style.opacity = "1";
         }
+      }
 
-        // Chat Logic
-        function appendMessage(role, content) {
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `message ${role}`;
-            msgDiv.innerHTML = marked.parse(content);
-            chatContainer.appendChild(msgDiv);
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-            return msgDiv;
-        }
+      async function fetchEmbeddingModels() {
+        const target = `${config.aiUrl}/api/tags`;
 
-        // Check if user is confirming a pending item addition
-        function checkConfirmation(text) {
-            if (!pendingItem) return false;
-            const confirmWords = ['yes', 'yeah', 'sure', 'ok', 'okay', 'yep', 'y', 'da', 'da sigur', 'confirm'];
-            return confirmWords.some(word => text.toLowerCase().includes(word));
-        }
+        console.log("Fetching all models for embedding selection...");
+        refreshEmbeddingModelsBtn.disabled = true;
+        refreshEmbeddingModelsBtn.style.opacity = "0.5";
 
-        // Check if user wants to delete an item
-        function isDeleteRequest(text) {
-            const deleteKeywords = ['delete', 'remove', 'wipe', 'clear', 'get rid', 'no longer have', 'dont have', "don't have"];
-            const lowerText = text.toLowerCase();
-            return deleteKeywords.some(keyword => lowerText.includes(keyword));
-        }
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 30000); // Relaxed to 30s
 
-        // Find item by name fuzzy match
-        function findItemByName(name) {
+        try {
+          const resp = await fetch("/proxy", {
+            method: "GET",
+            headers: {
+              "X-Target-URL": target,
+              "Cache-Control": "no-cache",
+            },
+            signal: controller.signal,
+          });
+          clearTimeout(timeoutId);
+
+          console.log("Response status:", resp.status);
+
+          if (!resp.ok) {
+            const errText = await resp.text();
+            throw new Error(`Server responded ${resp.status}: ${errText}`);
+          }
+
+          const data = await resp.json();
+          console.log("Received data:", data);
+          embeddingModelSelect.innerHTML = "";
+
+          // Get ALL models - user can select any model for embedding tasks
+          const allModels = (data.models || []).map((m) => m.name);
+
+          console.log("All available models:", allModels);
+
+          // Separate embedding models from chat models for better organization
+          const embeddingModels = allModels.filter((name) => {
             const lowerName = name.toLowerCase();
-            return items.findIndex(item => 
-                item.name.toLowerCase().includes(lowerName) || 
-                lowerName.includes(item.name.toLowerCase())
+            return (
+              lowerName.includes("embed") ||
+              lowerName.includes("bge") ||
+              lowerName.includes("m3")
             );
+          });
+
+          const otherModels = allModels.filter(
+            (name) => !embeddingModels.includes(name),
+          );
+
+          // Add embedding models first
+          if (embeddingModels.length > 0) {
+            const embedGroup = document.createElement("optgroup");
+            embedGroup.label = "── Embedding Models ──";
+            embeddingModels.forEach((modelName) => {
+              const opt = document.createElement("option");
+              opt.value = modelName;
+              opt.textContent = modelName;
+              embedGroup.appendChild(opt);
+            });
+            embeddingModelSelect.appendChild(embedGroup);
+          }
+
+          // Add other models (in case user wants to use chat model for embeddings)
+          if (otherModels.length > 0) {
+            const otherGroup = document.createElement("optgroup");
+            otherGroup.label = "── Other Models ──";
+            otherModels.forEach((modelName) => {
+              const opt = document.createElement("option");
+              opt.value = modelName;
+              opt.textContent = modelName;
+              otherGroup.appendChild(opt);
+            });
+            embeddingModelSelect.appendChild(otherGroup);
+          }
+
+          // Set saved embedding model if it exists
+          if (
+            config.embeddingModel &&
+            allModels.includes(config.embeddingModel)
+          ) {
+            embeddingModelSelect.value = config.embeddingModel;
+          }
+
+          console.log("✅ Both model lists loaded successfully!");
+          updateModelStatus();
+        } catch (err) {
+          console.error("Fetch embedding models error:", err);
+          let msg = "Error loading models";
+          if (err.name === 'AbortError') msg = "⚡ Conexiune lentă (Timeout). Reîncearcă.";
+          embeddingModelSelect.innerHTML = `<option value="">${msg}</option>`;
+        } finally {
+          refreshEmbeddingModelsBtn.disabled = false;
+          refreshEmbeddingModelsBtn.style.opacity = "1";
+        }
+      }
+
+      saveSettingsBtn.addEventListener("click", () => {
+        config = {
+          aiType: aiTypeSelect.value,
+          aiUrl: aiUrlInput.value.replace(/\/$/, ""),
+          modelName: modelSelect.value,
+          searchModel: searchModelSelect.value,
+          embeddingModel: embeddingModelSelect.value,
+        };
+        localStorage.setItem("sm_config", JSON.stringify(config));
+        showCenterModal({
+          title: "Configurație Salvată",
+          message: "Toate setările au fost salvate cu succes și conexiunea a fost actualizată.",
+          icon: "success",
+          iconColor: "#22c55e",
+          showCancel: false,
+          confirmText: "OK"
+        });
+        fetchModels();
+        fetchEmbeddingModels();
+      });
+
+      async function checkStatus(forceOffline = null) {
+        const statusDot = document.getElementById("status-dot");
+        const statusText = document.getElementById("status-text");
+
+        if (forceOffline === false) {
+          statusDot.style.background = "#ef4444";
+          statusText.textContent = "Disconnected";
+          return;
         }
 
-        // Extract item details from text using AI
-        async function extractItemDetails(text) {
-            try {
-                let targetUrl = config.aiType === 'ollama' ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
-                
-                const extractPrompt = `You are an item extraction assistant. Extract item details from user messages for a home inventory system.
-                
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 5000); // 5s for local check
+
+          // Check if our server proxy is responding
+          const resp = await fetch("/", { signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (resp.ok) {
+            statusDot.style.background = "#22c55e";
+            statusText.textContent = "Proxy Online | " + config.aiType;
+          }
+        } catch (e) {
+          statusDot.style.background = "#ef4444";
+          statusText.textContent = "Offline (Launch START_STORAGE.bat)";
+        }
+      }
+
+      // Update model status indicators in header
+      function updateModelStatus() {
+        const chatModelDot = document.getElementById("chat-model-dot");
+        const chatModelName = document.getElementById("chat-model-name");
+        const embedModelDot = document.getElementById("embed-model-dot");
+        const embedModelName = document.getElementById("embed-model-name");
+
+        if (modelSelect.value) {
+          chatModelDot.style.background = "#22c55e";
+          chatModelName.textContent = modelSelect.value;
+        } else {
+          chatModelDot.style.background = "#ef4444";
+          chatModelName.textContent = "None";
+        }
+
+        if (embeddingModelSelect.value) {
+          embedModelDot.style.background = "#22c55e";
+          embedModelName.textContent = embeddingModelSelect.value;
+        } else {
+          embedModelDot.style.background = "#ef4444";
+          embedModelName.textContent = "None";
+        }
+      }
+
+      // Chat Logic
+      function appendMessage(role, content) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `message ${role}`;
+        msgDiv.innerHTML = marked.parse(content);
+        chatContainer.appendChild(msgDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        return msgDiv;
+      }
+
+      // Check if user is confirming a pending item addition
+      function checkConfirmation(text) {
+        if (!pendingItem) return false;
+        const confirmWords = [
+          "yes",
+          "yeah",
+          "sure",
+          "ok",
+          "okay",
+          "yep",
+          "y",
+          "da",
+          "da sigur",
+          "confirm",
+        ];
+        return confirmWords.some((word) => text.toLowerCase().includes(word));
+      }
+
+      // Check if user wants to delete an item
+      function isDeleteRequest(text) {
+        const deleteKeywords = [
+          "delete",
+          "remove",
+          "wipe",
+          "clear",
+          "get rid",
+          "no longer have",
+          "dont have",
+          "don't have",
+          "sterge",
+          "elimina",
+          "nu mai am",
+          "scap",
+          "arunca",
+          "dau afara",
+          "anuleaza",
+          "renunt",
+        ];
+        const lowerText = text.toLowerCase();
+        return deleteKeywords.some((keyword) => lowerText.includes(keyword));
+      }
+
+      // Find item by name fuzzy match
+      function findItemByName(name) {
+        const lowerName = name.toLowerCase();
+        return items.findIndex(
+          (item) =>
+            item.name.toLowerCase().includes(lowerName) ||
+            lowerName.includes(item.name.toLowerCase()),
+        );
+      }
+
+      // Extract item details from text using AI
+      async function extractItemDetails(text) {
+        try {
+          let targetUrl =
+            config.aiType === "ollama"
+              ? `${config.aiUrl}/api/chat`
+              : `${config.aiUrl}/v1/chat/completions`;
+
+          const extractPrompt = `You are an item extraction assistant. Extract item details from user messages for a home inventory system.
+The user may speak in English or Romanian.
+
 From this message: "${text}"
 
 Extract:
-1. item_name: the main object/item
-2. location: where it's stored
-3. tags: any descriptive words (color, size, type, etc.)
+1. item_name: the main object/item (numele obiectului)
+2. location: where it's stored (unde este depozitat)
+3. tags: any descriptive words - color, size, type, etc. (culoare, marime, tip)
 
 Respond ONLY with valid JSON in this format:
 {"item_name": "name", "location": "location", "tags": "tag1, tag2"}
 
 If you cannot extract clear item information, respond with: {"error": "Cannot extract item details"}`;
 
-                const body = {
-                    model: modelSelect.value,
-                    messages: [
-                        { role: 'system', content: extractPrompt },
-                        { role: 'user', content: text }
-                    ],
-                    stream: false
-                };
+          const body = {
+            model: modelSelect.value,
+            messages: [
+              { role: "system", content: extractPrompt },
+              { role: "user", content: text },
+            ],
+            stream: false,
+          };
 
-                const response = await fetch("/proxy", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Target-URL': targetUrl
-                    },
-                    body: JSON.stringify(body)
-                });
+          const response = await fetch("/proxy", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Target-URL": targetUrl,
+            },
+            body: JSON.stringify(body),
+          });
 
-                if (!response.ok) throw new Error("Proxy error");
+          if (!response.ok) throw new Error("Proxy error");
 
-                const data = await response.json();
-                let content = config.aiType === 'ollama' ? data.message.content : data.choices[0].message.content;
-                
-                // Parse JSON from response
-                const jsonMatch = content.match(/\{[\s\S]*\}/);
-                if (jsonMatch) {
-                    return JSON.parse(jsonMatch[0]);
-                }
-                return { error: "Cannot parse response" };
-            } catch (err) {
-                console.error('Extraction error:', err);
-                return { error: err.message };
-            }
+          const data = await response.json();
+          let content =
+            config.aiType === "ollama"
+              ? data.message.content
+              : data.choices[0].message.content;
+
+          // Parse JSON from response
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            return JSON.parse(jsonMatch[0]);
+          }
+          return { error: "Cannot parse response" };
+        } catch (err) {
+          console.error("Extraction error:", err);
+          return { error: err.message };
         }
+      }
 
-        // Check if message is an add-item request
-        function isAddItemRequest(text) {
-            const addKeywords = ['add', 'save', 'store', 'put', 'i have', 'i got', 'new item', 'record', 'inventory'];
-            const lowerText = text.toLowerCase();
-            
-            // Check if message has add keywords AND mentions an object
-            const hasAddKeyword = addKeywords.some(keyword => lowerText.includes(keyword));
-            const hasObject = lowerText.length > 5 && !lowerText.includes('?');
-            
-            return hasAddKeyword && hasObject;
-        }
+      // Check if message is an add-item request
+      function isAddItemRequest(text) {
+        const addKeywords = [
+          "add",
+          "save",
+          "store",
+          "put",
+          "i have",
+          "i got",
+          "new item",
+          "record",
+          "inventory",
+          "am",
+          "pun",
+          "salvez",
+          "adaug",
+          "inregistrez",
+          "nou",
+          "depun",
+          "stoc",
+          "cutie",
+          "scaun",
+          "masa",
+        ];
+        const lowerText = text.toLowerCase();
 
-        async function sendMessage() {
-            const text = userInput.value.trim();
-            if (!text) return;
-            if (!modelSelect.value) {
-                appendMessage('ai', 'Please select a model from settings first.');
-                return;
-            }
+        // Check if message has add keywords AND mentions an object
+        const hasAddKeyword = addKeywords.some((keyword) =>
+          lowerText.includes(keyword),
+        );
+        const hasObject = lowerText.length > 5 && !lowerText.includes("?");
 
-            userInput.value = '';
-            appendMessage('user', text);
+        return hasAddKeyword && hasObject;
+      }
 
-            // Check for confirmation of pending item addition
-            if (pendingItem && checkConfirmation(text)) {
-                items.push(pendingItem);
-                renderItems();
-                appendMessage('ai', `✅ Added **${pendingItem.name}** to inventory at **${pendingItem.location}**`);
-                pendingItem = null;
-                return;
-            }
-
-            // Clear any pending item if user says no
-            if (pendingItem) {
-                const noWords = ['no', 'nope', 'nah', 'nu', 'cancel', 'nevermind'];
-                if (noWords.some(word => text.toLowerCase().includes(word))) {
-                    appendMessage('ai', '❌ Cancelled adding item to inventory.');
-                    pendingItem = null;
-                    return;
-                }
-            }
-
-            // Check for confirmation of pending deletion
-            if (pendingDeletion && checkConfirmation(text)) {
-                items.splice(pendingDeletion.index, 1);
-                renderItems();
-                appendMessage('ai', `🗑️ Removed **${pendingDeletion.item.name}** from inventory.`);
-                pendingDeletion = null;
-                return;
-            }
-
-            // Clear pending deletion if user says no
-            if (pendingDeletion) {
-                const noWords = ['no', 'nope', 'nah', 'nu', 'cancel', 'nevermind'];
-                if (noWords.some(word => text.toLowerCase().includes(word))) {
-                    appendMessage('ai', '❌ Cancelled deletion.');
-                    pendingDeletion = null;
-                    return;
-                }
-            }
-
-            const inventoryContext = items.map(i => `- ${i.name}: Located in ${i.location} (Tags: ${i.tags})`).join('\n');
-
-            // Check if this is a delete request
-            if (isDeleteRequest(text) && items.length > 0) {
-                // Try to extract item name using AI
-                const extractDeletePrompt = `Extract the item name the user wants to delete from this message: "${text}"
-                
-Respond ONLY with the item name, nothing else. If you can't find an item name, respond with: ERROR`;
-
-                const body = {
-                    model: modelSelect.value,
-                    messages: [
-                        { role: 'system', content: extractDeletePrompt },
-                        { role: 'user', content: text }
-                    ],
-                    stream: false
-                };
-
-                try {
-                    const targetUrl = config.aiType === 'ollama' ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
-                    const response = await fetch("/proxy", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-Target-URL': targetUrl
-                        },
-                        body: JSON.stringify(body)
-                    });
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        let itemName = config.aiType === 'ollama' ? data.message.content : data.choices[0].message.content;
-                        itemName = itemName.trim().replace(/^["']|["']$/g, ''); // Remove quotes
-
-                        if (itemName !== 'ERROR' && itemName.length > 0) {
-                            const itemIndex = findItemByName(itemName);
-                            if (itemIndex >= 0) {
-                                pendingDeletion = {
-                                    index: itemIndex,
-                                    item: items[itemIndex]
-                                };
-                                appendMessage('ai', `🗑️ Found "**${items[itemIndex].name}**" at ${items[itemIndex].location}\n\nShould I remove it from inventory? (yes/no)`);
-                                return;
-                            }
-                        }
-                    }
-                } catch (err) {
-                    console.error('Delete extraction error:', err);
-                }
-
-                // If AI extraction fails, show all items and ask user to specify
-                const itemList = items.map((i, idx) => `${idx + 1}. **${i.name}** (${i.location})`).join('\n');
-                appendMessage('ai', `Could not find which item to delete. Your inventory:\n${itemList}\n\nPlease specify the exact item name.`);
-                return;
-            }
-
-            // Check if this looks like an add-item request
-            if (isAddItemRequest(text) && !pendingItem) {
-                appendMessage('ai', '⏳ Extracting item details...');
-                
-                const extracted = await extractItemDetails(text);
-                
-                if (extracted.error || !extracted.item_name || !extracted.location) {
-                    // Fall back to normal chat if extraction fails
-                    const systemPrompt = `You are a Home Storage Manager AI. Your job is to help the user find things in their home based on the inventory list provided below. Be concise and friendly.
-CURRENT INVENTORY:
-${inventoryContext || "Inventory is currently empty."}`;
-                    
-                    const aiBubble = appendMessage('ai', '...');
-                    await sendNormalChat(text, systemPrompt, aiBubble);
-                } else {
-                    // Show confirmation dialog
-                    pendingItem = {
-                        name: extracted.item_name,
-                        location: extracted.location,
-                        tags: extracted.tags || ''
-                    };
-                    appendMessage('ai', `📦 Found item to add:\n- **Name**: ${pendingItem.name}\n- **Location**: ${pendingItem.location}\n- **Tags**: ${pendingItem.tags || 'none'}\n\nShould I add this to inventory? (yes/no)`);
-                }
-                return;
-            }
-
-            // Normal chat mode
-            const systemPrompt = `You are a Home Storage Manager AI. Your job is to help the user find things in their home based on the inventory list provided below. Be concise and friendly.
-
-If the user wants to ADD an item, tell them to describe it (e.g., "I have a hammer in the garage").
-
-CURRENT INVENTORY:
-${inventoryContext || "Inventory is currently empty."}`;
-
-            const aiBubble = appendMessage('ai', '...');
-            await sendNormalChat(text, systemPrompt, aiBubble);
-        }
-
-        async function sendNormalChat(text, systemPrompt, aiBubble) {
-            let fullContent = "";
-
-            try {
-                let targetUrl = config.aiType === 'ollama' ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
-                let body = {};
-
-                if (config.aiType === 'ollama') {
-                    body = {
-                        model: modelSelect.value,
-                        messages: [
-                            { role: 'system', content: systemPrompt },
-                            { role: 'user', content: text }
-                        ],
-                        stream: false
-                    };
-                } else {
-                    body = {
-                        model: modelSelect.value,
-                        messages: [
-                            { role: 'system', content: systemPrompt },
-                            { role: 'user', content: text }
-                        ]
-                    };
-                }
-
-                const response = await fetch("/proxy", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Target-URL': targetUrl
-                    },
-                    body: JSON.stringify(body)
-                });
-
-                if (!response.ok) throw new Error("Proxy error while generating response");
-
-                const data = await response.json();
-
-                if (config.aiType === 'ollama') {
-                    fullContent = data.message.content;
-                } else {
-                    fullContent = data.choices[0].message.content;
-                }
-
-                aiBubble.innerHTML = marked.parse(fullContent);
-
-            } catch (err) {
-                aiBubble.textContent = "Error: " + err.message;
-            }
-        }
-
-        document.getElementById('send-btn').addEventListener('click', sendMessage);
-        userInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
-        });
-
-        refreshModelsBtn.addEventListener('click', fetchModels);
-        refreshEmbeddingModelsBtn.addEventListener('click', fetchEmbeddingModels);
+      // Search logic for large inventories
+      async function performSearch(query) {
+        const lowerQuery = query.toLowerCase();
         
-        // Update status when models are selected
-        modelSelect.addEventListener('change', updateModelStatus);
-        embeddingModelSelect.addEventListener('change', updateModelStatus);
+        // 1. Smart Keyword Filter (JS)
+  // Extract useful words (allow 2+ chars to catch "11", "box 1")
+  const stopWords = ["the", "this", "that", "unde", "este", "find", "gaseste", "items", "where", "for", "you", "and", "are", "have", "poti", "can"];
+  const keywords = lowerQuery.split(/\W+/).filter(w => w.length >= 2 && !stopWords.includes(w));
+  
+  let filtered = items.filter(item => {
+    const itemText = (item.name + " " + item.location + " " + (item.tags || "")).toLowerCase();
+    return keywords.some(k => itemText.includes(k));
+  });
 
-        document.getElementById('export-json').addEventListener('click', () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(items, null, 2));
-            const downloadAnchorNode = document.createElement('a');
-            downloadAnchorNode.setAttribute("href", dataStr);
-            downloadAnchorNode.setAttribute("download", "home_inventory.json");
-            document.body.appendChild(downloadAnchorNode);
-            downloadAnchorNode.click();
-            downloadAnchorNode.remove();
-        });
+  // 2. If we found too many items or search model is set, use AI to narrow down
+  if (config.searchModel && filtered.length > 10) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8s timeout for search phase
 
-        // Import JSON Data
-        const importFileInput = document.getElementById('import-file');
+    try {
+      const searchModel = config.searchModel || modelSelect.value;
+      const searchPrompt = `Given the user query: "${query}"\nExtract the most relevant item names from this list. Respond ONLY with a JSON array of names, e.g. ["item1", "item2"].\n\nLIST:\n${filtered.slice(0, 30).map(i => i.name).join(", ")}`;
+      
+      const targetUrl = config.aiType === 'ollama' ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
+      const body = {
+          model: searchModel,
+          messages: [{ role: "system", content: searchPrompt }, { role: "user", content: query }],
+          stream: false,
+          format: "json"
+      };
+
+      const response = await fetch("/proxy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Target-URL": targetUrl },
+          body: JSON.stringify(body),
+          signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      if (response.ok) {
+          const data = await response.json();
+          const content = config.aiType === 'ollama' ? data.message.content : data.choices[0].message.content;
+          const match = content.match(/\[.*\]/s);
+          if (match) {
+              try {
+                  const relevantNames = JSON.parse(match[0]);
+                  if (Array.isArray(relevantNames) && relevantNames.length > 0) {
+                      filtered = items.filter(item => relevantNames.includes(item.name));
+                  }
+              } catch (parseErr) {
+                  console.warn("Could not parse searcher JSON:", content);
+              }
+          }
+      }
+    } catch (e) {
+      console.warn("Search refinement failed or timed out, falling back to keyword results", e);
+      clearTimeout(timeoutId);
+    }
+  }
         
-        document.getElementById('import-json').addEventListener('click', () => {
-            importFileInput.click();
-        });
+        // Final fallback: if nothing found, return a small sample so AI knows what we have
+        if (filtered.length === 0 && (lowerQuery.includes("?") || lowerQuery.length > 10)) {
+            return items.slice(0, 5).map(i => `- ${i.name}: ${i.location}`).join("\n") + "\n... (No direct matches found)";
+        }
 
-        importFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+        return filtered.slice(0, 50).map(i => `- ${i.name}: Located in ${i.location} (Tags: ${i.tags})`).join("\n") || "No items matched your search.";
+      }
 
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                try {
-                    const importedData = JSON.parse(event.target.result);
-                    
-                    // Validate data structure
-                    if (!Array.isArray(importedData)) {
-                        throw new Error('Invalid format: Expected an array of items');
-                    }
+      async function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+  if (!modelSelect.value) {
+    appendMessage("ai", "⚠️ Te rog să selectezi un model din setări.");
+    return;
+  }
 
-                    // Check each item has required fields
-                    const validItems = importedData.filter(item => {
-                        return item && (item.name || item.item_name) && (item.location || item.loc);
+  userInput.value = "";
+  appendMessage("user", text);
+
+  // 1. Check for Pending Confirmations (Add/Delete) - Always priority
+  if (pendingItem && checkConfirmation(text)) {
+    items.push(pendingItem);
+    renderItems();
+    appendMessage("ai", `✅ Articol adăugat: **${pendingItem.name}** în **${pendingItem.location}**`);
+    pendingItem = null;
+    return;
+  }
+  if (pendingItem && ["nu", "no", "nu mai", "cancel"].some(w => text.toLowerCase().includes(w))) {
+    appendMessage("ai", "❌ Am anulat adăugarea articolului.");
+    pendingItem = null;
+    return;
+  }
+
+  if (pendingDeletion && checkConfirmation(text)) {
+    const item = pendingDeletion.item;
+    items.splice(pendingDeletion.index, 1);
+    renderItems();
+    appendMessage("ai", `🗑️ Am șters **${item.name}** din inventar.`);
+    pendingDeletion = null;
+    return;
+  }
+  if (pendingDeletion && ["nu", "no", "cancel"].some(w => text.toLowerCase().includes(w))) {
+    appendMessage("ai", "❌ Am anulat ștergerea.");
+    pendingDeletion = null;
+    return;
+  }
+
+  // 2. Handle Logic based on Manual Mode Toggles
+  try {
+    if (currentChatMode === "chat") {
+      // PURE CHAT MODE
+      const systemPrompt = `You are a brilliant and knowledgeable AI Companion. 
+Speak naturally and empathetically. You are an expert on everything from history to science.
+If the user asks about the home storage, you can mention you know where things are, but stay focused on the conversation.
+Language: English or Romanian (same as user).`;
+      const aiBubble = appendMessage("ai", "...");
+      await sendNormalChat(text, systemPrompt, aiBubble);
+      return;
+    }
+
+    if (currentChatMode === "search") {
+      // SEARCH MODE
+      appendMessage("ai", "🔎 Caut în inventar...");
+      const inventoryContext = await performSearch(text);
+      const systemPrompt = `You are a home storage assistant. 
+Use the inventory data below to answer the user's question accurately.
+INVENTORY: ${items.length} items.
+CONTEXT:
+${inventoryContext}`;
+      const aiBubble = appendMessage("ai", "...");
+      await sendNormalChat(text, systemPrompt, aiBubble);
+      return;
+    }
+
+    if (currentChatMode === "action") {
+      // ACTION MODE
+      if (isDeleteRequest(text)) {
+        const aiBubble = appendMessage("ai", "⏳ Verific ce vrei să ștergi...");
+        const itemName = await extractItemNameForDelete(text);
+        if (itemName && itemName !== "ERROR") {
+          const idx = findItemByName(itemName);
+          if (idx >= 0) {
+            pendingDeletion = { index: idx, item: items[idx] };
+            aiBubble.innerHTML = `🗑️ Am găsit **${items[idx].name}** la ${items[idx].location}. Îl șterg? (da/nu)`;
+          } else {
+            aiBubble.innerHTML = `❌ Nu am găsit "${itemName}". Spune-mi exact numele articolului.`;
+          }
+        } else {
+          aiBubble.innerHTML = "❌ Nu am înțeles ce vrei să ștergi. Poți scrie 'șterge ciocanul'.";
+        }
+        return;
+      }
+
+      if (isAddItemRequest(text)) {
+        appendMessage("ai", "⏳ Extrag detaliile articolului...");
+        const extracted = await extractItemDetails(text);
+        if (extracted.error || !extracted.item_name || !extracted.location) {
+          appendMessage("ai", "❌ Detalii incomplete. Încearcă: 'Adaugă ciocan în boxa 1'");
+        } else {
+          pendingItem = { name: extracted.item_name, location: extracted.location, tags: extracted.tags || "" };
+          appendMessage("ai", `📦 Am găsit: **${pendingItem.name}** la **${pendingItem.location}**. Adaug? (da/nu)`);
+        }
+        return;
+      }
+
+      // Default message if Action mode but no clear command
+      appendMessage("ai", "Sunt în modul **Acțiuni**. Pot să adaug sau să șterg articole dacă îmi dai detalii.");
+    }
+  } catch (err) {
+    console.error("Global sendMessage error:", err);
+    appendMessage("ai", "⚠️ A apărut o eroare neașteptată. Verifică setările Ollama.");
+  }
+}
+
+async function extractItemNameForDelete(text) {
+  const prompt = `Extract item name to delete from: "${text}". Respond ONLY with the item name or ERROR.`;
+  const targetUrl = config.aiType === "ollama" ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
+  try {
+    const body = {
+      model: modelSelect.value,
+      messages: [{ role: "system", content: prompt }, { role: "user", content: text }],
+      stream: false
+    };
+    const resp = await fetch("/proxy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Target-URL": targetUrl },
+      body: JSON.stringify(body)
+    });
+    if (!resp.ok) return "ERROR";
+    const data = await resp.json();
+    const name = config.aiType === "ollama" ? data.message.content : data.choices[0].message.content;
+    return name.trim().replace(/^["']|["']$/g, "");
+  } catch (e) { return "ERROR"; }
+}
+
+async function sendNormalChat(text, systemPrompt, aiBubble) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 300000); // Increased to 5 minutes (300s)
+
+  try {
+    const targetUrl = config.aiType === "ollama" ? `${config.aiUrl}/api/chat` : `${config.aiUrl}/v1/chat/completions`;
+    const body = {
+      model: modelSelect.value,
+      messages: [{ role: "system", content: systemPrompt }, { role: "user", content: text }],
+      stream: false
+    };
+
+    const response = await fetch("/proxy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Target-URL": targetUrl },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      throw new Error(errData.error || `Proxy error ${response.status}`);
+    }
+
+    const data = await response.json();
+    const content = config.aiType === "ollama" ? data.message.content : data.choices[0].message.content;
+    aiBubble.innerHTML = marked.parse(content);
+  } catch (err) {
+    clearTimeout(timeoutId);
+    console.error("Chat error:", err);
+    let errMsg = err.message;
+    if (err.name === 'AbortError') {
+      errMsg = "Serverul AI răspunde prea greu sau modelul este lent (Timeout 5 min). Încearcă să reîmprospătezi pagina.";
+    } else if (errMsg.includes("500") || errMsg.includes("Proxy error")) {
+      errMsg = "Eroare de Server Proxy (500). Verifică dacă Ollama este pornit și modelul este încărcat.";
+    }
+    aiBubble.innerHTML = `<span style="color: #ef4444">⚠️ ${errMsg}</span>`;
+  }
+}
+
+      document
+        .getElementById("send-btn")
+        .addEventListener("click", sendMessage);
+      userInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      refreshModelsBtn.addEventListener("click", fetchModels);
+      refreshEmbeddingModelsBtn.addEventListener("click", fetchEmbeddingModels);
+
+      // Update status when models are selected
+      modelSelect.addEventListener("change", updateModelStatus);
+      embeddingModelSelect.addEventListener("change", updateModelStatus);
+
+      document.getElementById("export-json").addEventListener("click", () => {
+        const dataStr =
+          "data:text/json;charset=utf-8," +
+          encodeURIComponent(JSON.stringify(items, null, 2));
+        const downloadAnchorNode = document.createElement("a");
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", "home_inventory.json");
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+      });
+
+      // Import JSON Data
+      const importFileInput = document.getElementById("import-file");
+
+      document.getElementById("import-json").addEventListener("click", () => {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const importedData = JSON.parse(event.target.result);
+            let normalizedItems = [];
+            let formatDetected = "Unknown";
+
+            // Detect format and normalize
+            if (Array.isArray(importedData)) {
+              // Format 1: Flat array (current format)
+              formatDetected = "Flat List";
+              const validItems = importedData.filter((item) => {
+                return (
+                  item &&
+                  (item.name || item.item_name) &&
+                  (item.location || item.loc)
+                );
+              });
+              normalizedItems = validItems.map((item) => ({
+                name: item.name || item.item_name || "Unknown",
+                location: item.location || item.loc || "Unknown",
+                tags: item.tags || item.category || "",
+              }));
+            } else if (
+              importedData.boxes &&
+              Array.isArray(importedData.boxes)
+            ) {
+              // Format 2: Box-based storage (your format)
+              formatDetected = "Box Storage";
+              importedData.boxes.forEach((box) => {
+                if (box.items && box.items.length > 0) {
+                  box.items.forEach((itemName) => {
+                    normalizedItems.push({
+                      name: itemName,
+                      location:
+                        `Box ${box.number}` +
+                        (box.id ? ` (ID: ${box.id})` : ""),
+                      tags: `box-${box.number}, ${box.type || "box"}`,
                     });
-
-                    if (validItems.length === 0) {
-                        throw new Error('No valid items found in file');
-                    }
-
-                    // Normalize item structure and merge
-                    const normalizedItems = validItems.map(item => ({
-                        name: item.name || item.item_name || 'Unknown',
-                        location: item.location || item.loc || 'Unknown',
-                        tags: item.tags || item.category || ''
-                    }));
-
-                    // Show confirmation with preview
-                    const preview = normalizedItems.slice(0, 10).map(i => `  - ${i.name} (${i.location})`).join('\n');
-                    const moreText = normalizedItems.length > 10 ? `\n  ... and ${normalizedItems.length - 10} more items` : '';
-                    
-                    if (confirm(`Import ${normalizedItems.length} items?\n\nPreview:\n${preview}${moreText}\n\nClick OK to MERGE with existing inventory.`)) {
-                        items = [...items, ...normalizedItems];
-                        renderItems();
-                        appendMessage('ai', `✅ Imported **${normalizedItems.length}** items from file.`);
-                    }
-                } catch (err) {
-                    alert('Error importing file: ' + err.message + '\n\nMake sure the file is a valid JSON array with items containing name/item_name and location/loc fields.');
+                  });
                 }
-            };
-            
-            reader.onerror = () => {
-                alert('Error reading file');
-            };
-            
-            reader.readAsText(file);
-            // Reset file input so same file can be selected again
-            importFileInput.value = '';
-        });
-
-        // Wipe Inventory - 3 Click Confirmation with Modal
-        const wipeModal = document.getElementById('wipe-modal');
-        const wipeConfirmInput = document.getElementById('wipe-confirm-input');
-        const wipeConfirmBtn = document.getElementById('wipe-confirm-btn');
-        const wipeCancelBtn = document.getElementById('wipe-cancel-btn');
-        const wipeCountDisplay = document.getElementById('wipe-count');
-        const wipeClicksLeft = document.getElementById('wipe-clicks-left');
-
-        document.getElementById('clear-all').addEventListener('click', () => {
-            wipeClickCount++;
-            const clicksNeeded = 3;
-            const clicksLeft = clicksNeeded - wipeClickCount;
-
-            if (wipeClickCount >= clicksNeeded) {
-                // Show modal after 3 clicks
-                wipeModal.classList.add('active');
-                wipeConfirmInput.value = '';
-                wipeConfirmBtn.disabled = true;
-                wipeConfirmInput.focus();
-                lucide.createIcons();
-            } else {
-                // Show click counter
-                wipeCountDisplay.style.display = 'block';
-                wipeClicksLeft.textContent = clicksLeft;
-                setTimeout(() => {
-                    wipeCountDisplay.style.display = 'none';
-                }, 3000);
+              });
+              // Also add shelves if they exist
+              if (importedData.shelves && Array.isArray(importedData.shelves)) {
+                importedData.shelves.forEach((shelf) => {
+                  if (shelf.items && shelf.items.length > 0) {
+                    shelf.items.forEach((itemName) => {
+                      normalizedItems.push({
+                        name: itemName,
+                        location: `Shelf ${shelf.number || shelf.id || "Unknown"}`,
+                        tags: `shelf, ${shelf.type || "shelf"}`,
+                      });
+                    });
+                  }
+                });
+              }
+            } else if (importedData.shelves || importedData.containers) {
+              // Format 3: Other variations
+              formatDetected = "Container Storage";
+              const containers =
+                importedData.containers || importedData.shelves || [];
+              if (Array.isArray(containers)) {
+                containers.forEach((container) => {
+                  if (container.items && Array.isArray(container.items)) {
+                    container.items.forEach((itemName) => {
+                      normalizedItems.push({
+                        name: itemName,
+                        location:
+                          container.name ||
+                          container.label ||
+                          `Container ${container.id || ""}`,
+                        tags: container.type || "container",
+                      });
+                    });
+                  }
+                });
+              }
             }
-        });
 
-        // Reset wipe counter after 5 seconds of inactivity
-        let wipeResetTimer;
-        document.getElementById('clear-all').addEventListener('click', () => {
-            clearTimeout(wipeResetTimer);
-            wipeResetTimer = setTimeout(() => {
-                wipeClickCount = 0;
-            }, 5000);
-        });
+            if (normalizedItems.length === 0) {
+              throw new Error("No valid items found in file");
+            }
 
-        // Modal: Check input and enable/disable confirm button
-        wipeConfirmInput.addEventListener('input', (e) => {
-            const value = e.target.value.trim().toUpperCase();
-            wipeConfirmBtn.disabled = value !== 'WIPE';
-        });
+            // Show confirmation with preview
+            const preview = normalizedItems
+              .slice(0, 10)
+              .map((i) => `  - ${i.name} (${i.location})`)
+              .join("\n");
+            const moreText =
+              normalizedItems.length > 10
+                ? `\n  ... and ${normalizedItems.length - 10} more items`
+                : "";
+            const fullPreview = `<pre style="margin:0; text-align:left;">${preview}${moreText}</pre>`;
 
-        // Modal: Cancel button
-        wipeCancelBtn.addEventListener('click', () => {
-            wipeModal.classList.remove('active');
-            wipeClickCount = 0;
-            wipeCountDisplay.style.display = 'none';
-        });
-
-        // Modal: Confirm wipe button
-        wipeConfirmBtn.addEventListener('click', () => {
-            if (wipeConfirmInput.value.trim().toUpperCase() === 'WIPE') {
-                items = [];
+            showCenterModal({
+              title: `📦 Import ${normalizedItems.length} Items?`,
+              message: `Importing from <strong>${formatDetected}</strong> format. Items will be merged with your existing inventory.`,
+              preview: fullPreview,
+              icon: "info",
+              confirmText: "Import",
+              onConfirm: () => {
+                items = [...items, ...normalizedItems];
                 renderItems();
-                wipeModal.classList.remove('active');
-                wipeClickCount = 0;
-                wipeCountDisplay.style.display = 'none';
-                appendMessage('ai', '🗑️ All inventory items have been wiped.');
-            }
-        });
+                appendMessage(
+                  "ai",
+                  `✅ Imported **${normalizedItems.length}** items from ${formatDetected} format.`,
+                );
+              },
+            });
+          } catch (err) {
+            showCenterModal({
+              title: "❌ Import Error",
+              message:
+                err.message +
+                "<br><br>Supported formats:<br>- Flat list: [{name, location, tags}]<br>- Box storage: {boxes: [{number, items: []}]}<br>- Container storage: {containers: [{name, items: []}]}",
+              icon: "danger",
+              iconColor: "#ef4444",
+              confirmText: "OK",
+              showCancel: false,
+            });
+          }
+        };
 
-        // Modal: Handle Enter key in input
-        wipeConfirmInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !wipeConfirmBtn.disabled) {
-                wipeConfirmBtn.click();
-            }
-        });
+        reader.onerror = () => {
+          showCenterModal({
+            title: "Error",
+            message: "Could not read the file. Please try again.",
+            icon: "danger",
+            iconColor: "#ef4444",
+            confirmText: "OK",
+            showCancel: false,
+          });
+        };
 
-        // Modal: Close on overlay click
-        wipeModal.addEventListener('click', (e) => {
-            if (e.target === wipeModal) {
-                wipeModal.classList.remove('active');
-                wipeClickCount = 0;
-                wipeCountDisplay.style.display = 'none';
-            }
-        });
+        reader.readAsText(file);
+        // Reset file input so same file can be selected again
+        importFileInput.value = "";
+      });
 
-        renderItems();
-        fetchModels();
-        fetchEmbeddingModels();
-        loadFromFile(); // Load from JSON file on startup
+      // Wipe Inventory - 3 Click Confirmation with Modal
+      const wipeModal = document.getElementById("wipe-modal");
+      const wipeConfirmInput = document.getElementById("wipe-confirm-input");
+      const wipeConfirmBtn = document.getElementById("wipe-confirm-btn");
+      const wipeCancelBtn = document.getElementById("wipe-cancel-btn");
+      const wipeCountDisplay = document.getElementById("wipe-count");
+      const wipeClicksLeft = document.getElementById("wipe-clicks-left");
+
+      document.getElementById("clear-all").addEventListener("click", () => {
+        wipeClickCount++;
+        const clicksNeeded = 3;
+        const clicksLeft = clicksNeeded - wipeClickCount;
+
+        if (wipeClickCount >= clicksNeeded) {
+          // Show modal after 3 clicks
+          wipeModal.classList.add("active");
+          wipeConfirmInput.value = "";
+          wipeConfirmBtn.disabled = true;
+          wipeConfirmInput.focus();
+          lucide.createIcons();
+        } else {
+          // Show click counter
+          wipeCountDisplay.style.display = "block";
+          wipeClicksLeft.textContent = clicksLeft;
+          setTimeout(() => {
+            wipeCountDisplay.style.display = "none";
+          }, 3000);
+        }
+      });
+
+      // Reset wipe counter after 5 seconds of inactivity
+      let wipeResetTimer;
+      document.getElementById("clear-all").addEventListener("click", () => {
+        clearTimeout(wipeResetTimer);
+        wipeResetTimer = setTimeout(() => {
+          wipeClickCount = 0;
+        }, 5000);
+      });
+
+      // Modal: Check input and enable/disable confirm button
+      wipeConfirmInput.addEventListener("input", (e) => {
+        const value = e.target.value.trim().toUpperCase();
+        wipeConfirmBtn.disabled = value !== "WIPE";
+      });
+
+      // Modal: Cancel button
+      wipeCancelBtn.addEventListener("click", () => {
+        wipeModal.classList.remove("active");
+        wipeClickCount = 0;
+        wipeCountDisplay.style.display = "none";
+      });
+
+      // Modal: Confirm wipe button
+      wipeConfirmBtn.addEventListener("click", () => {
+        if (wipeConfirmInput.value.trim().toUpperCase() === "WIPE") {
+          items = [];
+          renderItems();
+          wipeModal.classList.remove("active");
+          wipeClickCount = 0;
+          wipeCountDisplay.style.display = "none";
+          appendMessage("ai", "🗑️ All inventory items have been wiped.");
+        }
+      });
+
+      // Modal: Handle Enter key in input
+      wipeConfirmInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !wipeConfirmBtn.disabled) {
+          wipeConfirmBtn.click();
+        }
+      });
+
+      // Modal: Close on overlay click
+      wipeModal.addEventListener("click", (e) => {
+        if (e.target === wipeModal) {
+          wipeModal.classList.remove("active");
+          wipeClickCount = 0;
+          wipeCountDisplay.style.display = "none";
+        }
+      });
+
+      renderItems();
+      fetchModels();
+      fetchEmbeddingModels();
+      loadFromFile(); // Load from JSON file on startup
     </script>
-</body>
+  </body>
 </html>

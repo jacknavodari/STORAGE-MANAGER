@@ -1,0 +1,597 @@
+[
+  {
+    "name": "coolere",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "cd drives",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "hdds",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "ram memorys",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "wifi cards",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "procesors",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "microsd adapter",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "flat ide cable",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "mouses",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "light usb lamp",
+    "location": "Box 1 (ID: 1)",
+    "tags": "box-1, box"
+  },
+  {
+    "name": "piese tv",
+    "location": "Box 2 (ID: 2)",
+    "tags": "box-2, box"
+  },
+  {
+    "name": "placa de baza laptop",
+    "location": "Box 2 (ID: 2)",
+    "tags": "box-2, box"
+  },
+  {
+    "name": "lego plastic",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "lego metalic",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "prize programabile",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "prize",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "intrerupatoare",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "steckere",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "dulii",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "role mobila",
+    "location": "Box 3 (ID: 3)",
+    "tags": "box-3, box"
+  },
+  {
+    "name": "becuri",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "lumini",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "manusi impact",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "curea",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "zipuri",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "monkey mask",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "gorilla tape",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "ruleta",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "chinga",
+    "location": "Box 4 (ID: 4)",
+    "tags": "box-4, box"
+  },
+  {
+    "name": "invertor 12x220",
+    "location": "Box 5 (ID: 5)",
+    "tags": "box-5, box"
+  },
+  {
+    "name": "invertor 48x220",
+    "location": "Box 5 (ID: 5)",
+    "tags": "box-5, box"
+  },
+  {
+    "name": "chargere",
+    "location": "Box 5 (ID: 5)",
+    "tags": "box-5, box"
+  },
+  {
+    "name": "manusi",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "metru",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "ruleta",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "echere",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "masca praf",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "ochelari",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "chingi",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "charger baterii r3",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "mouse",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "usb hub",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "charger",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "tp link wifi small",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "xiaomi telefon spart",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "metru lemn",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "tastatura hama mica",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "maner capac",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "banda lipici usi etans",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "perii mici roborock",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "placi video",
+    "location": "Box 6 (ID: 6)",
+    "tags": "box-6, box"
+  },
+  {
+    "name": "cabluri",
+    "location": "Box 7 (ID: 7)",
+    "tags": "box-7, box"
+  },
+  {
+    "name": "batoane lipit",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "duze pistol vopsit",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "manere",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "capsator",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "roborock parts",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "water heater",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "perie aspirator",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "camera bicicleta",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "cheie ghiuveta",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "picior tv",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "perie curatat pistol de vopsit",
+    "location": "Box 8 (ID: 8)",
+    "tags": "box-8, box"
+  },
+  {
+    "name": "cablu motocoasa",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "zipuri",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "cutie stelute",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "lanterna",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "incarcator baterii",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "scotch",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "teflon",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "izoler band",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "corzi chitara",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "controller trotineta",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "condensator 1000mf",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "condensator filtru",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "cdi",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "netgear wifi",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "ace pescuit",
+    "location": "Box 9 (ID: 9)",
+    "tags": "box-9, box"
+  },
+  {
+    "name": "sina perdea cu carlige",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "tp link fifi",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "punguta agatatori plastic",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "win95",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "cauciuc dreptunghi",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "cutie piese electronice",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "surubelnita cu multe",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "straong srt p25",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "senzor optic 12v",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "cutie goala incarcator",
+    "location": "Box 10 (ID: 10)",
+    "tags": "box-10, box"
+  },
+  {
+    "name": "ochi plastic",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "surubele",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "lego metalic",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "wifi smart plug",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "sigurante auto",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "conector placa video",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "charger boxa sony",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "husa telefon honor",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "surubelnita electrica",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "myria mouse",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "go pro",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "lame cutter",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "cutter",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "cabluri usb",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "wireless charger",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "cablu hdd extern",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "cutit crivit",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "metru croitorie",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "epoxy",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "klarus charger",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "aparat ras cu lame schimb",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "cutie bolduri",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "markere",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "piese mouse",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "placa baterie",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "surubelnita stea mica",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "ochelari protectie",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "microsd 32g",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "masina barbierit chinezeasca",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "izolier band",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  },
+  {
+    "name": "ruleta",
+    "location": "Box 11 (ID: 11)",
+    "tags": "box-11, box"
+  }
+]

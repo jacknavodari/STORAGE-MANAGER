@@ -62,13 +62,51 @@ ollama pull bge-m3          # For embedding/semantic search (optional)
 - **Wipe all**: Click "Wipe Inventory" 3 times + type "WIPE"
 
 ### Importing from Other Apps
-The app supports JSON files with these formats:
+The app supports **multiple JSON formats**:
+
+#### Format 1: Flat List (Standard)
 ```json
 [
   {"name": "Hammer", "location": "Garage", "tags": "tools, heavy"},
   {"item_name": "Drill", "loc": "Shelf A", "category": "power tools"}
 ]
 ```
+
+#### Format 2: Box Storage (Your Format)
+```json
+{
+  "shelves": [],
+  "boxes": [
+    {
+      "id": 1,
+      "type": "box",
+      "number": 1,
+      "items": ["hammer", "screwdriver", "pliers"]
+    },
+    {
+      "id": 2,
+      "type": "box", 
+      "number": 2,
+      "items": ["tv parts", "laptop motherboard"]
+    }
+  ]
+}
+```
+
+#### Format 3: Container Storage
+```json
+{
+  "containers": [
+    {
+      "name": "Garage Shelf 1",
+      "type": "shelf",
+      "items": ["paint", "brushes"]
+    }
+  ]
+}
+```
+
+The app **auto-detects** the format and converts everything to a unified inventory!
 
 ## 🎯 Keyboard Shortcuts
 

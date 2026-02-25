@@ -7,19 +7,30 @@ echo    Storage Manager - AI Assistant
 echo ==========================================
 echo.
 
-REM Check if Python is installed
+REM Check for Python
+set PY_CMD=python
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [ERROR] Python is not installed!
-    echo.
-    echo Please install Python from: https://www.python.org/downloads/
-    echo Make sure to check "Add Python to PATH" during installation.
-    echo.
-    pause
-    exit /b 1
+    py --version >nul 2>&1
+    if %errorlevel% equ 0 (
+        set PY_CMD=py
+    ) else (
+        python3 --version >nul 2>&1
+        if %errorlevel% equ 0 (
+            set PY_CMD=python3
+        ) else (
+            echo [ERROR] Python is not installed!
+            echo.
+            echo Please install Python from: https://www.python.org/downloads/
+            echo Make sure to check "Add Python to PATH" during installation.
+            echo.
+            pause
+            exit /b 1
+        )
+    )
 )
 
-echo [OK] Python found
+echo [OK] Using command: %PY_CMD%
 echo.
 
 REM Check if Ollama is running
@@ -48,6 +59,6 @@ echo ==========================================
 echo.
 
 REM Start the Python server
-python "%~dp0run_storage.py"
+%PY_CMD% "%~dp0run_storage.py"
 
 pause
